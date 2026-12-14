@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TypeShift — автоматическая смена раскладки RU ↔ EN для Windows</title>
+<meta name="description" content="TypeShift исправляет английскую и русскую раскладку прямо при наборе. Автономное приложение для Windows x64.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="demo.js"></script>
+</head>
+<body>
+<header>
+ <a class="brand" href="./"><img src="icon.svg" width="38" height="38" alt="">TypeShift</a>
+ <nav><a href="#start">Установка</a><a href="https://github.com/sofutoandowettox/TypeShift">GitHub ↗</a></nav>
+</header>
+<main>
+ <section class="hero">
+  <div>
+   <div class="eyebrow"><i></i> Windows x64 · Версия 2.7.0</div>
+   <h1>Пишите, как<br> <em>думаете.</em></h1>
+   <p>TypeShift исправляет раскладку RU ↔ EN прямо во время набора. Даже если вы пропустили букву или нажали клавишу дважды.</p>
+   <a class="download" href="https://github.com/sofutoandowettox/TypeShift/releases/download/v2.7.0/TypeShift-2.7.0-win-x64.zip"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg> Скачать для Windows</a>
+   <small>ZIP · .NET уже внутри · Без регистрации</small>
+  </div>
+  <div class="demo">
+   <div class="top"><b>Демонстрация</b><span>RU ⇄ EN</span></div>
+   <div class="screen" aria-live="polite">
+    <s id="source">ghbdtn</s>
+    <strong id="target">привет</strong>
+   </div>
+   <div class="examples" hidden>
+    <button aria-pressed="true" data-in="ghbdtn" data-out="привет">Раскладка</button>
+    <button aria-pressed="false" data-in="ghbdn" data-out="привет">Пропуск</button>
+    <button aria-pressed="false" data-in="руддщщ" data-out="hello">Повтор</button>
+    <button aria-pressed="false" data-in="как дела&amp;!" data-out="как дела?!">Знаки</button>
+   </div>
+   <div class="keys" aria-hidden="true"><span>Q<sub>Й</sub></span><span>W<sub>Ц</sub></span><span>E<sub>У</sub></span><span>R<sub>К</sub></span><span>T<sub>Е</sub></span><span>Y<sub>Н</sub></span></div>
+   <div class="keys" aria-hidden="true"><span>A<sub>Ф</sub></span><span>S<sub>Ы</sub></span><span>D<sub>В</sub></span><span>F<sub>А</sub></span><span class="shift">⇧ Shift</span></div>
+  </div>
+ </section>
+ <section class="features">
+  <article><kbd>Ctrl</kbd> + <kbd>Z</kbd><h2>Право на отмену</h2><p>Сразу отмените неудачную замену в приложении. TypeShift запомнит исключение до выхода.</p></article>
+  <article><kbd>Pause</kbd><h2>Ручная замена</h2><p>Смените раскладку последнего слова. Для выделенного фрагмента нажмите Shift + Pause.</p></article>
+  <article><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Space</kbd><h2>Пауза в один шаг</h2><p>Приостановите исправления или настройте отдельный режим для редактора, браузера и игр.</p></article>
+ </section>
+ <section id="start"><div><div class="eyebrow">Быстрый старт</div><h2>Первое слово</h2></div>
+  <ol>
+   <li>Включите раскладки US и ЙЦУКЕН в Windows. Если запущена Language Fix, закройте её через меню в трее.</li>
+   <li>Распакуйте ZIP и запустите <b>TypeShift.exe</b>. Настройки открываются правой кнопкой по оранжевой стрелке в трее.</li>
+   <li>Откройте Блокнот и наберите <code>ghbdtn</code> в английской раскладке. Получится «привет».</li>
+  </ol>
+ </section>
+ <details><summary>Как обрабатывается текст?</summary><p>Программа отслеживает события клавиатуры и через Windows UI Automation проверяет фрагмент текста около курсора. Всё обрабатывается на компьютере. Обучение выключено по умолчанию. При включении сохраняются зашифрованные отпечатки отдельных слов и счётчики.</p></details>
+ <details><summary>Где исправления могут не сработать?</summary><p>Поле должно предоставлять текст и позицию курсора. Парольные поля пропускаются. Для некоторых IDE по умолчанию выбран ручной режим. При неоднозначном слове программа может дождаться пробела или сохранить исходный вариант.</p></details>
+</main>
+<footer><b>TypeShift</b><a href="https://github.com/sofutoandowettox/TypeShift/blob/main/GUIDE.md">Руководство ↗</a><a href="https://github.com/sofutoandowettox/TypeShift/issues">Сообщить об ошибке ↗</a></footer>
+</body></html>

@@ -1,0 +1,23 @@
+{
+  "version": "2.4.0",
+  "corpus": "DEDF4B14C8467A1EA8375D0A728371EA3FBE9A925911B9965196667947461B15",
+  "total": 44,
+  "stats": [
+    {
+      "name": "resolve",
+      "total": 28,
+      "errors": 0,
+      "ms": 0.14,
+      "bytes": 54544,
+      "examples": []
+    },
+    {
+      "name": "preserve",
+      "total": 16,
+      "errors": 0,
+      "ms": 0.1,
+      "bytes": 36384,
+      "examples": []
+    }
+  ]
+}

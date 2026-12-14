@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Version>2.7.0</Version>
+    <AssemblyName>TypeShift</AssemblyName>
+    <RootNamespace>LanguageFix</RootNamespace>
+    <ApplicationIcon>docs/icon.ico</ApplicationIcon>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <DefaultItemExcludes>$(DefaultItemExcludes);.builddeps/**;out/**;tests/**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms;System.Drawing" />
+    <EmbeddedResource Include="ru.txt;en.txt;hybrid.bin" />
+    <None Update="NOTICE.md" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
+
+

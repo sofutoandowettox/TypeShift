@@ -1,0 +1,123 @@
+{
+  "version": "2.7.0",
+  "corpus": "4B589D51BE66A25366BD9DDFAA9E197AC118A93DAEA6B29EAE02004C8D6D1E79",
+  "total": 10018,
+  "stats": [
+    {
+      "name": "ru-missing",
+      "total": 1000,
+      "errors": 163,
+      "ms": 70.85,
+      "bytes": 32633544,
+      "examples": [
+        "gjcnj  -> посто  (expected просто )",
+        "yrjulf  -> yrjulf  (expected никогда )",
+        "ltkfm  -> делал  (expected делать )",
+        "ytvjuj  -> немого  (expected немного )",
+        "ghjcb  -> проси  (expected прости )",
+        "ujdjhbm  -> говориь  (expected говорить )"
+      ]
+    },
+    {
+      "name": "ru-double",
+      "total": 1000,
+      "errors": 10,
+      "ms": 84.18,
+      "bytes": 43964112,
+      "examples": [
+        "edthtyyf  -> уверенна  (expected уверена )",
+        "levfttn  -> думаете  (expected думает )",
+        "edthtyys  -> уверенны  (expected уверены )",
+        "rjvgfybbz  -> компаниия  (expected компания )",
+        "gjjqltn  -> поойдет  (expected пойдет )",
+        "cnhfyys  -> странно  (expected страны )"
+      ]
+    },
+    {
+      "name": "ru-extra",
+      "total": 1000,
+      "errors": 7,
+      "ms": 94.35,
+      "bytes": 44186720,
+      "examples": [
+        "ghbitkj  -> пришело  (expected пришло )",
+        "cnhfyys  -> странно  (expected страны )",
+        "vfkmxburf  -> мальчигка  (expected мальчика )",
+        "jcnftencz  -> остаеутся  (expected остается )",
+        "dthybtcm  -> верниесь  (expected вернись )",
+        "gjtqltim  -> поейдешь  (expected пойдешь )"
+      ]
+    },
+    {
+      "name": "same-layout",
+      "total": 4000,
+      "errors": 1,
+      "ms": 224.98,
+      "bytes": 78417168,
+      "examples": [
+        "дльше  -> limit  (expected дльше )"
+      ]
+    },
+    {
+      "name": "en-missing",
+      "total": 1000,
+      "errors": 184,
+      "ms": 43.29,
+      "bytes": 29557048,
+      "examples": [
+        "кфддн  -> rally  (expected really )",
+        "ещгпре  -> tought  (expected thought )",
+        "сщштп  -> doing  (expected coming )",
+        "ефлштп  -> taking  (expected talking )",
+        "енштп  -> tying  (expected trying )",
+        "нщгыуда  -> youself  (expected yourself )"
+      ]
+    },
+    {
+      "name": "en-double",
+      "total": 1000,
+      "errors": 12,
+      "ms": 54.21,
+      "bytes": 41522520,
+      "examples": [
+        "сщььштп  -> comming  (expected coming )",
+        "еркщщгпр  -> thorough  (expected through )",
+        "зукыыщт  -> persson  (expected person )",
+        "фаакфшв  -> affraid  (expected afraid )",
+        "вусшвву  -> decided  (expected decide )",
+        "дщщыштп  -> loosing  (expected losing )"
+      ]
+    },
+    {
+      "name": "en-extra",
+      "total": 1000,
+      "errors": 8,
+      "ms": 52.14,
+      "bytes": 41760232,
+      "examples": [
+        "икщгпре  -> brought  (expected bought )",
+        "сфкеуук  -> carteer  (expected career )",
+        "зкщеоусе  -> protject  (expected project )",
+        "срфкдшуы  -> charlies  (expected charles )",
+        "рцуфдерн  -> hwealthy  (expected healthy )",
+        "тушприщшкрщщв  -> neighboirhood  (expected neighborhood )"
+      ]
+    },
+    {
+      "name": "examples",
+      "total": 6,
+      "errors": 0,
+      "ms": 0.36,
+      "bytes": 215952,
+      "examples": []
+    },
+    {
+      "name": "guard",
+      "total": 12,
+      "errors": 0,
+      "ms": 0.03,
+      "bytes": 15192,
+      "examples": []
+    }
+  ]
+}

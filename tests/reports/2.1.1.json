@@ -1,0 +1,251 @@
+{
+  "version": "2.1.1",
+  "corpus": "E222A75B56A5A2993BF86FF4C539503C04CCACE4B823F96C3CA44AB35D525DFF",
+  "total": 705401,
+  "stats": [
+    {
+      "name": "unchanged",
+      "total": 94228,
+      "errors": 0,
+      "ms": 82.4,
+      "bytes": 27240936,
+      "examples": []
+    },
+    {
+      "name": "layout",
+      "total": 94228,
+      "errors": 133,
+      "ms": 203.23,
+      "bytes": 62700424,
+      "examples": [
+        "tot  -> tot  (expected еще )",
+        "nen  -> nen  (expected тут )",
+        "ghb  -> ghb  (expected при )",
+        "herb  -> herb  (expected руки )",
+        "here  -> here  (expected руку )",
+        "ble  -> ble  (expected иду )"
+      ]
+    },
+    {
+      "name": "mixed",
+      "total": 94228,
+      "errors": 325,
+      "ms": 289.88,
+      "bytes": 206280824,
+      "examples": [
+        "вcе  -> вcе  (expected все )",
+        "вcё  -> вcё  (expected всё )",
+        "еoе  -> еoе  (expected еще )",
+        "гlе  -> гlе  (expected где )",
+        "тeт  -> тeт  (expected тут )",
+        "пhи  -> пhи  (expected при )"
+      ]
+    },
+    {
+      "name": "mixed-punctuation",
+      "total": 94228,
+      "errors": 325,
+      "ms": 405.56,
+      "bytes": 219207432,
+      "examples": [
+        "вcе!  -> вcе!  (expected все! )",
+        "вcё!  -> вcё!  (expected всё! )",
+        "еoе!  -> еoе!  (expected еще! )",
+        "гlе!  -> гlе!  (expected где! )",
+        "тeт!  -> тeт!  (expected тут! )",
+        "пhи!  -> пhи!  (expected при! )"
+      ]
+    },
+    {
+      "name": "mixed-comma",
+      "total": 94228,
+      "errors": 94228,
+      "ms": 186.14,
+      "bytes": 194455824,
+      "examples": [
+        "чnо,  -> чтоб  (expected что, )",
+        "эnо,  -> эnо,  (expected это, )",
+        "кfк,  -> кfк,  (expected как, )",
+        "мyе,  -> мyе,  (expected мне, )",
+        "нtт,  -> нtт,  (expected нет, )",
+        "мtнz,  -> меняб  (expected меня, )"
+      ]
+    },
+    {
+      "name": "prefix",
+      "total": 94228,
+      "errors": 0,
+      "ms": 103.62,
+      "bytes": 73727560,
+      "examples": []
+    },
+    {
+      "name": "typed-correct",
+      "total": 10000,
+      "errors": 4656,
+      "ms": 45.13,
+      "bytes": 32407144,
+      "examples": [
+        "что,  -> чтоб  (expected что, )",
+        "меня,  -> меняб  (expected меня, )",
+        "тебя,  -> тебяб  (expected тебя, )",
+        "если,  -> еслиб  (expected если, )",
+        "тебе,  -> тебеб  (expected тебе, )",
+        "чтобы,  -> чтобыб  (expected чтобы, )"
+      ]
+    },
+    {
+      "name": "typed-mixed",
+      "total": 10000,
+      "errors": 4719,
+      "ms": 61.34,
+      "bytes": 64914664,
+      "examples": [
+        "чnо,  -> чтоб  (expected что, )",
+        "мtнz,  -> меняб  (expected меня, )",
+        "вcе,  -> вcе,  (expected все, )",
+        "тtбz,  -> тебяб  (expected тебя, )",
+        "еcлb,  -> еслиб  (expected если, )",
+        "тtбt,  -> тебеб  (expected тебе, )"
+      ]
+    },
+    {
+      "name": "url",
+      "total": 10000,
+      "errors": 0,
+      "ms": 3.73,
+      "bytes": 1542856,
+      "examples": []
+    },
+    {
+      "name": "mail",
+      "total": 10000,
+      "errors": 0,
+      "ms": 3.53,
+      "bytes": 1760040,
+      "examples": []
+    },
+    {
+      "name": "url-partial",
+      "total": 10000,
+      "errors": 0,
+      "ms": 3.05,
+      "bytes": 1760040,
+      "examples": []
+    },
+    {
+      "name": "mail-partial",
+      "total": 10000,
+      "errors": 0,
+      "ms": 2.89,
+      "bytes": 1760040,
+      "examples": []
+    },
+    {
+      "name": "inline",
+      "total": 10000,
+      "errors": 17,
+      "ms": 33.47,
+      "bytes": 26245632,
+      "examples": [
+        "text `yfv yfv` -> text `yfv намё (expected text `yfv yfv`)",
+        "text `njn njn` -> text ётот njn` (expected text `njn njn`)",
+        "text `ljv ljv` -> text `ljv домё (expected text `ljv ljv`)",
+        "text `yfi yfi` -> text `yfi нашё (expected text `yfi yfi`)",
+        "text `ghb ghb` -> text `ghb приё (expected text `ghb ghb`)",
+        "text `yfl yfl` -> text `yfl надё (expected text `yfl yfl`)"
+      ]
+    },
+    {
+      "name": "paths",
+      "total": 10000,
+      "errors": 0,
+      "ms": 3.04,
+      "bytes": 1760040,
+      "examples": []
+    },
+    {
+      "name": "identifier",
+      "total": 10000,
+      "errors": 0,
+      "ms": 3.6,
+      "bytes": 1760040,
+      "examples": []
+    },
+    {
+      "name": "code",
+      "total": 20000,
+      "errors": 19954,
+      "ms": 34.07,
+      "bytes": 32098104,
+      "examples": [
+        "const xnj = true -> const что = true (expected const xnj = true)",
+        "if (что) return xnj  -> if (что) return что  (expected if (что) return xnj )",
+        "const 'nj = true -> const это = true (expected const 'nj = true)",
+        "if (это) return 'nj  -> if (это) return это  (expected if (это) return 'nj )",
+        "const rfr = true -> const как = true (expected const rfr = true)",
+        "if (как) return rfr  -> if (как) return как  (expected if (как) return rfr )"
+      ]
+    },
+    {
+      "name": "command",
+      "total": 10000,
+      "errors": 9980,
+      "ms": 10.81,
+      "bytes": 9637440,
+      "examples": [
+        "git checkout xnj  -> git checkout что  (expected git checkout xnj )",
+        "git checkout 'nj  -> git checkout это  (expected git checkout 'nj )",
+        "git checkout rfr  -> git checkout как  (expected git checkout rfr )",
+        "git checkout vyt  -> git checkout мне  (expected git checkout vyt )",
+        "git checkout ytn  -> git checkout нет  (expected git checkout ytn )",
+        "git checkout vtyz  -> git checkout меня  (expected git checkout vtyz )"
+      ]
+    },
+    {
+      "name": "backticks",
+      "total": 10000,
+      "errors": 61,
+      "ms": 17.27,
+      "bytes": 13511792,
+      "examples": [
+        "`ршь`  -> ёршьё  (expected `ршь` )",
+        "`рук`  -> ёрукё  (expected `рук` )",
+        "`рун`  -> ёрунё  (expected `рун` )",
+        "`туче`  -> ётучеё  (expected `туче` )",
+        "`рудд`  -> ёруддё  (expected `рудд` )",
+        "`ргр`  -> ёргрё  (expected `ргр` )"
+      ]
+    },
+    {
+      "name": "typo",
+      "total": 10000,
+      "errors": 32,
+      "ms": 14.28,
+      "bytes": 6540688,
+      "examples": [
+        "еещ  -> tto  (expected еещ )",
+        "вшаа  -> diff  (expected вшаа )",
+        "иуд  -> bel  (expected иуд )",
+        "еуд  -> tel  (expected еуд )",
+        "вшые  -> dist  (expected вшые )",
+        "вуа  -> def  (expected вуа )"
+      ]
+    },
+    {
+      "name": "phrases",
+      "total": 33,
+      "errors": 9,
+      "ms": 0.04,
+      "bytes": 37712,
+      "examples": [
+        "git checkout ghbdtn -> git checkout привет (expected git checkout ghbdtn)",
+        "const ghbdtn = 42 -> const привет = 42 (expected const ghbdtn = 42)",
+        "var руддщ = true -> var hello = true (expected var руддщ = true)",
+        "ghbdtn, rfr ltkf? -> ghbdtn, как дела? (expected привет, как дела?)",
+        "привеn, как дела? -> приветб как дела? (expected привет, как дела?)",
+        "Привет, windщцы! -> Приветб windows! (expected Привет, windows!)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "version": "2.5.0",
+  "corpus": "2652A5384C9AD24461BCC8430867C7045BA80F8DA0CC93BB26143D0DE7B30411",
+  "total": 7917,
+  "stats": [
+    {
+      "name": "ru-swap",
+      "total": 991,
+      "errors": 991,
+      "ms": 5.06,
+      "bytes": 948752,
+      "examples": [
+        "gjhcnj  -> порсто  (expected просто )",
+        "rjluf  -> кодга  (expected когда )",
+        "pltmc  -> pltmc  (expected здесь )",
+        "njkmjr  -> тольок  (expected только )",
+        "gxjtve  -> пчоему  (expected почему )",
+        "jxtmy  -> jxtmy  (expected очень )"
+      ]
+    },
+    {
+      "name": "same-layout",
+      "total": 3949,
+      "errors": 12,
+      "ms": 35.43,
+      "bytes": 3614400,
+      "examples": [
+        "слшыал  -> ckisfk  (expected слшыал )",
+        "слшыишь  -> ckisbim  (expected слшыишь )",
+        "огогь  -> jujum  (expected огогь )",
+        "кнгиу  -> ryube  (expected кнгиу )",
+        "шутшиь  -> ienibm  (expected шутшиь )",
+        "шуттшь  -> iennim  (expected шуттшь )"
+      ]
+    },
+    {
+      "name": "ru-near",
+      "total": 1000,
+      "errors": 1000,
+      "ms": 4.07,
+      "bytes": 955880,
+      "examples": [
+        "gjjcnj  -> поосто  (expected просто )",
+        "rjilf  -> rjilf  (expected когда )",
+        "pltvm  -> здемь  (expected здесь )",
+        "njkmtj  -> тольео  (expected только )",
+        "gkxtve  -> плчему  (expected почему )",
+        "jxtum  -> jxtum  (expected очень )"
+      ]
+    },
+    {
+      "name": "en-swap",
+      "total": 958,
+      "errors": 958,
+      "ms": 4.65,
+      "bytes": 949624,
+      "examples": [
+        "еурку  -> tehre  (expected there )",
+        "кшрпе  -> кшрпе  (expected right )",
+        "фищег  -> фищег  (expected about )",
+        "ешртл  -> ешртл  (expected think )",
+        "пщтшп  -> gonig  (expected going )",
+        "цщгвд  -> woudl  (expected would )"
+      ]
+    },
+    {
+      "name": "en-near",
+      "total": 1000,
+      "errors": 1000,
+      "ms": 4.79,
+      "bytes": 989144,
+      "examples": [
+        "еоуку  -> еоуку  (expected there )",
+        "кшрре  -> кшрре  (expected right )",
+        "фищше  -> aboit  (expected about )",
+        "еоштл  -> tjink  (expected think )",
+        "пщщтп  -> goong  (expected going )",
+        "цщглв  -> woukd  (expected would )"
+      ]
+    },
+    {
+      "name": "examples",
+      "total": 7,
+      "errors": 6,
+      "ms": 0.03,
+      "bytes": 8264,
+      "examples": [
+        "ghbdte  -> привеу  (expected привет )",
+        "Ghbdte! -> Привеу! (expected Привет!)",
+        "ghbdnt  -> ghbdnt  (expected привет )",
+        "руддш  -> helli  (expected hello )",
+        "цштвщыц  -> windosw  (expected windows )",
+        "ghbdte& -> привеу? (expected привет?)"
+      ]
+    },
+    {
+      "name": "guard",
+      "total": 12,
+      "errors": 0,
+      "ms": 0.03,
+      "bytes": 6216,
+      "examples": []
+    }
+  ]
+}

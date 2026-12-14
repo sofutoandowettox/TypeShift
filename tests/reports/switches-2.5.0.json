@@ -1,0 +1,39 @@
+{
+  "version": "2.5.0",
+  "corpus": "DF775CF3C4DB9A79DC559C69C549B0C4AF6A230610B36953C028F3D86FF7B3D5",
+  "total": 595,
+  "stats": [
+    {
+      "name": "batch",
+      "total": 288,
+      "errors": 0,
+      "ms": 1.22,
+      "bytes": 380080,
+      "examples": []
+    },
+    {
+      "name": "typed-switch",
+      "total": 288,
+      "errors": 0,
+      "ms": 6.4,
+      "bytes": 3241416,
+      "examples": []
+    },
+    {
+      "name": "marks",
+      "total": 8,
+      "errors": 0,
+      "ms": 0.02,
+      "bytes": 13368,
+      "examples": []
+    },
+    {
+      "name": "preserve",
+      "total": 11,
+      "errors": 0,
+      "ms": 0.03,
+      "bytes": 12112,
+      "examples": []
+    }
+  ]
+}

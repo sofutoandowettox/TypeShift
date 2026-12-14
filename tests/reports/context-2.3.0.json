@@ -1,0 +1,30 @@
+{
+  "version": "2.3.0",
+  "corpus": "DEDF4B14C8467A1EA8375D0A728371EA3FBE9A925911B9965196667947461B15",
+  "total": 44,
+  "stats": [
+    {
+      "name": "resolve",
+      "total": 28,
+      "errors": 22,
+      "ms": 0.15,
+      "bytes": 42680,
+      "examples": [
+        "дай мне here  -> дай мне here  (expected дай мне руку )",
+        "возьми за here  -> возьми за here  (expected возьми за руку )",
+        "он поднял here  -> он поднял here  (expected он поднял руку )",
+        "протяни here  -> протяни here  (expected протяни руку )",
+        "подними левую here  -> подними левую here  (expected подними левую руку )",
+        "вымой herb  -> вымой herb  (expected вымой руки )"
+      ]
+    },
+    {
+      "name": "preserve",
+      "total": 16,
+      "errors": 0,
+      "ms": 0.1,
+      "bytes": 25408,
+      "examples": []
+    }
+  ]
+}

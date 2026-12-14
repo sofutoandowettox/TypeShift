@@ -1,0 +1,130 @@
+{
+  "version": "2.6.0",
+  "corpus": "4B589D51BE66A25366BD9DDFAA9E197AC118A93DAEA6B29EAE02004C8D6D1E79",
+  "total": 10018,
+  "stats": [
+    {
+      "name": "ru-missing",
+      "total": 1000,
+      "errors": 1000,
+      "ms": 19.97,
+      "bytes": 5792360,
+      "examples": [
+        "gjcnj  -> посто  (expected просто )",
+        "njmrj  -> тоько  (expected только )",
+        "gjxve  -> почму  (expected почему )",
+        "ctqxc  -> сейчс  (expected сейчас )",
+        "yxtuj  -> yxtuj  (expected ничего )",
+        "pytim  -> pytim  (expected знаешь )"
+      ]
+    },
+    {
+      "name": "ru-double",
+      "total": 1000,
+      "errors": 1000,
+      "ms": 33.67,
+      "bytes": 7754288,
+      "examples": [
+        "ghhjcnj  -> прросто  (expected просто )",
+        "njkkmrj  -> толлько  (expected только )",
+        "gjxttve  -> почеему  (expected почему )",
+        "ctqxffc  -> сейчаас  (expected сейчас )",
+        "ybbxtuj  -> ниичего  (expected ничего )",
+        "pyfftim  -> pyfftim  (expected знаешь )"
+      ]
+    },
+    {
+      "name": "ru-extra",
+      "total": 1000,
+      "errors": 1000,
+      "ms": 25.26,
+      "bytes": 7593448,
+      "examples": [
+        "gihjcnj  -> пшросто  (expected просто )",
+        "njokmrj  -> njokmrj  (expected только )",
+        "gjxqtve  -> почйему  (expected почему )",
+        "ctqxwfc  -> сейчцас  (expected сейчас )",
+        "yebxtuj  -> нуичего  (expected ничего )",
+        "pyrftim  -> pyrftim  (expected знаешь )"
+      ]
+    },
+    {
+      "name": "same-layout",
+      "total": 4000,
+      "errors": 1,
+      "ms": 64.25,
+      "bytes": 16917464,
+      "examples": [
+        "дльше  -> limit  (expected дльше )"
+      ]
+    },
+    {
+      "name": "en-missing",
+      "total": 1000,
+      "errors": 1000,
+      "ms": 19,
+      "bytes": 5325048,
+      "examples": [
+        "кфддн  -> rally  (expected really )",
+        "ыщуерштп  -> soething  (expected something )",
+        "зущду  -> peole  (expected people )",
+        "иусфыу  -> becase  (expected because )",
+        "дееду  -> дееду  (expected little )",
+        "здфыу  -> plase  (expected please )"
+      ]
+    },
+    {
+      "name": "en-double",
+      "total": 1000,
+      "errors": 1000,
+      "ms": 25.85,
+      "bytes": 7350600,
+      "examples": [
+        "кууфддн  -> reeally  (expected really )",
+        "ыщььуерштп  -> sommething  (expected something )",
+        "зущззду  -> peopple  (expected people )",
+        "иусфггыу  -> becauuse  (expected because )",
+        "дшшееду  -> liittle  (expected little )",
+        "здууфыу  -> pleease  (expected please )"
+      ]
+    },
+    {
+      "name": "en-extra",
+      "total": 1000,
+      "errors": 1000,
+      "ms": 25.78,
+      "bytes": 7340200,
+      "examples": [
+        "кшуфддн  -> rieally  (expected really )",
+        "ыщщьуерштп  -> soomething  (expected something )",
+        "зущйзду  -> зущйзду  (expected people )",
+        "иусфцгыу  -> becawuse  (expected because )",
+        "душееду  -> душееду  (expected little )",
+        "здкуфыу  -> plrease  (expected please )"
+      ]
+    },
+    {
+      "name": "examples",
+      "total": 6,
+      "errors": 6,
+      "ms": 0.17,
+      "bytes": 39192,
+      "examples": [
+        "ghbdn  -> ghbdn  (expected привет )",
+        "ghbbdtn! -> приивет! (expected привет!)",
+        "Ghbdn?! -> Ghbdn?! (expected Привет?!)",
+        "руддщщ  -> helloo  (expected hello )",
+        "цштвщццы  -> windowws  (expected windows )",
+        "текст ghbdn ghbbdtn  -> текст ghbdn приивет  (expected текст привет привет )"
+      ]
+    },
+    {
+      "name": "guard",
+      "total": 12,
+      "errors": 0,
+      "ms": 0.04,
+      "bytes": 10464,
+      "examples": []
+    }
+  ]
+}

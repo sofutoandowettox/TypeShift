@@ -1,0 +1,14 @@
+bin/
+obj/
+out/
+.builddeps/
+deps.log
+test.log
+probe.log
+sample.log
+*.log
+*.zip
+.vs/
+*.user
+.env*
+__pycache__/

@@ -1,0 +1,209 @@
+{
+  "version": "2.3.0",
+  "corpus": "E222A75B56A5A2993BF86FF4C539503C04CCACE4B823F96C3CA44AB35D525DFF",
+  "total": 705401,
+  "stats": [
+    {
+      "name": "unchanged",
+      "total": 94228,
+      "errors": 0,
+      "ms": 145.99,
+      "bytes": 52799464,
+      "examples": []
+    },
+    {
+      "name": "layout",
+      "total": 94228,
+      "errors": 136,
+      "ms": 324.89,
+      "bytes": 84391792,
+      "examples": [
+        "tot  -> tot  (expected еще )",
+        "nen  -> nen  (expected тут )",
+        "ghb  -> ghb  (expected при )",
+        "herb  -> herb  (expected руки )",
+        "here  -> here  (expected руку )",
+        "ble  -> ble  (expected иду )"
+      ]
+    },
+    {
+      "name": "mixed",
+      "total": 94228,
+      "errors": 111,
+      "ms": 381.34,
+      "bytes": 212456480,
+      "examples": [
+        "рeкe  -> here  (expected руку )",
+        "рeк  -> her  (expected рук )",
+        "еiь  -> еiь  (expected ешь )",
+        "дeш  -> дeш  (expected душ )",
+        "гfс  -> гfс  (expected гас )",
+        "иuр  -> иuр  (expected игр )"
+      ]
+    },
+    {
+      "name": "mixed-punctuation",
+      "total": 94228,
+      "errors": 111,
+      "ms": 159.92,
+      "bytes": 194991976,
+      "examples": [
+        "рeкe!  -> here!  (expected руку! )",
+        "рeк!  -> her!  (expected рук! )",
+        "еiь!  -> еiь!  (expected ешь! )",
+        "дeш!  -> дeш!  (expected душ! )",
+        "гfс!  -> гfс!  (expected гас! )",
+        "иuр!  -> иuр!  (expected игр! )"
+      ]
+    },
+    {
+      "name": "mixed-comma",
+      "total": 94228,
+      "errors": 128,
+      "ms": 343.28,
+      "bytes": 356309760,
+      "examples": [
+        "чnо,  -> чтоб  (expected что, )",
+        "пhо,  -> проб  (expected про, )",
+        "рeкe,  -> here,  (expected руку, )",
+        "д;о,  -> джоб  (expected джо, )",
+        "рeк,  -> her,  (expected рук, )",
+        "сnоk,  -> столб  (expected стол, )"
+      ]
+    },
+    {
+      "name": "prefix",
+      "total": 94228,
+      "errors": 0,
+      "ms": 129.67,
+      "bytes": 93557384,
+      "examples": []
+    },
+    {
+      "name": "typed-correct",
+      "total": 10000,
+      "errors": 0,
+      "ms": 40.77,
+      "bytes": 23635768,
+      "examples": []
+    },
+    {
+      "name": "typed-mixed",
+      "total": 10000,
+      "errors": 7,
+      "ms": 64.34,
+      "bytes": 56748472,
+      "examples": [
+        "рeкe,  -> here,  (expected руку, )",
+        "рeк,  -> her,  (expected рук, )",
+        "еiь,  -> еiь,  (expected ешь, )",
+        "дeш,  -> дeш,  (expected душ, )",
+        "гfс,  -> гfс,  (expected гас, )",
+        "иuр,  -> иuр,  (expected игр, )"
+      ]
+    },
+    {
+      "name": "url",
+      "total": 10000,
+      "errors": 0,
+      "ms": 3.74,
+      "bytes": 720040,
+      "examples": []
+    },
+    {
+      "name": "mail",
+      "total": 10000,
+      "errors": 0,
+      "ms": 3.44,
+      "bytes": 1044552,
+      "examples": []
+    },
+    {
+      "name": "url-partial",
+      "total": 10000,
+      "errors": 0,
+      "ms": 2.36,
+      "bytes": 720040,
+      "examples": []
+    },
+    {
+      "name": "mail-partial",
+      "total": 10000,
+      "errors": 0,
+      "ms": 1.65,
+      "bytes": 1040040,
+      "examples": []
+    },
+    {
+      "name": "inline",
+      "total": 10000,
+      "errors": 0,
+      "ms": 4.39,
+      "bytes": 4475648,
+      "examples": []
+    },
+    {
+      "name": "paths",
+      "total": 10000,
+      "errors": 0,
+      "ms": 1.73,
+      "bytes": 720040,
+      "examples": []
+    },
+    {
+      "name": "identifier",
+      "total": 10000,
+      "errors": 0,
+      "ms": 1.08,
+      "bytes": 720136,
+      "examples": []
+    },
+    {
+      "name": "code",
+      "total": 20000,
+      "errors": 0,
+      "ms": 2.38,
+      "bytes": 40,
+      "examples": []
+    },
+    {
+      "name": "command",
+      "total": 10000,
+      "errors": 0,
+      "ms": 1.66,
+      "bytes": 40,
+      "examples": []
+    },
+    {
+      "name": "backticks",
+      "total": 10000,
+      "errors": 0,
+      "ms": 2.64,
+      "bytes": 1649024,
+      "examples": []
+    },
+    {
+      "name": "typo",
+      "total": 10000,
+      "errors": 32,
+      "ms": 16.33,
+      "bytes": 6717744,
+      "examples": [
+        "еещ  -> tto  (expected еещ )",
+        "вшаа  -> diff  (expected вшаа )",
+        "иуд  -> bel  (expected иуд )",
+        "еуд  -> tel  (expected еуд )",
+        "вшые  -> dist  (expected вшые )",
+        "вуа  -> def  (expected вуа )"
+      ]
+    },
+    {
+      "name": "phrases",
+      "total": 33,
+      "errors": 0,
+      "ms": 0.05,
+      "bytes": 30336,
+      "examples": []
+    }
+  ]
+}

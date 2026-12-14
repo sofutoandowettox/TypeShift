@@ -1,0 +1,91 @@
+{
+  "version": "2.7.0",
+  "corpus": "6974E26EE92E3D42ADE52FEE2745301AD5D2BC914D29219299C303530512B21B",
+  "total": 7917,
+  "stats": [
+    {
+      "name": "ru-swap",
+      "total": 991,
+      "errors": 12,
+      "ms": 42.08,
+      "bytes": 18913824,
+      "examples": [
+        "ltkfnt  -> делате  (expected делает )",
+        "cthltw  -> сердец  (expected сердце )",
+        "ghbikt  -> пришле  (expected пришел )",
+        "ujhlj  -> гордо  (expected город )",
+        "rjytw  -> конец  (expected конце )",
+        "cjukfcyt  -> согласне  (expected согласен )"
+      ]
+    },
+    {
+      "name": "same-layout",
+      "total": 3949,
+      "errors": 0,
+      "ms": 150.24,
+      "bytes": 69887080,
+      "examples": []
+    },
+    {
+      "name": "ru-near",
+      "total": 1000,
+      "errors": 19,
+      "ms": 35.23,
+      "bytes": 19161744,
+      "examples": [
+        "ghjoe  -> прощу  (expected прошу )",
+        "dfotq  -> ващей  (expected вашей )",
+        "xgcnm  -> чпсть  (expected часть )",
+        "ujmjds  -> гоьовы  (expected готовы )",
+        "ltdjxtf  -> девочеа  (expected девочка )",
+        "vfktymrnq  -> маленьктй  (expected маленький )"
+      ]
+    },
+    {
+      "name": "en-swap",
+      "total": 958,
+      "errors": 14,
+      "ms": 62.54,
+      "bytes": 19907368,
+      "examples": [
+        "ыщекн  -> sotry  (expected story )",
+        "рщкгы  -> horus  (expected hours )",
+        "ыфскув  -> sacred  (expected scared )",
+        "ащдщк  -> folor  (expected floor )",
+        "икшфт  -> brian  (expected brain )",
+        "црщуы  -> whoes  (expected whose )"
+      ]
+    },
+    {
+      "name": "en-near",
+      "total": 1000,
+      "errors": 41,
+      "ms": 37.23,
+      "bytes": 20560040,
+      "examples": [
+        "фанук  -> фанук  (expected after )",
+        "икштп  -> bring  (expected being )",
+        "еркку  -> there  (expected three )",
+        "дфнук  -> layer  (expected later )",
+        "йгщеу  -> quote  (expected quite )",
+        "зфеен  -> patty  (expected party )"
+      ]
+    },
+    {
+      "name": "examples",
+      "total": 7,
+      "errors": 0,
+      "ms": 0.24,
+      "bytes": 144624,
+      "examples": []
+    },
+    {
+      "name": "guard",
+      "total": 12,
+      "errors": 0,
+      "ms": 0.07,
+      "bytes": 23272,
+      "examples": []
+    }
+  ]
+}
