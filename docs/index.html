@@ -1,58 +1,56 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TypeShift — автоматическая смена раскладки RU ↔ EN для Windows</title>
-<meta name="description" content="TypeShift исправляет английскую и русскую раскладку прямо при наборе. Автономное приложение для Windows x64.">
+<title>TypeShift · Russian and English keyboard layouts for Windows</title>
+<meta name="description" content="TypeShift fixes Russian and English keyboard layout mistakes and common typos as you type. It runs locally on Windows.">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="style.css">
 <script defer src="demo.js"></script>
 </head>
 <body>
 <header>
- <a class="brand" href="./"><img src="icon.svg" width="38" height="38" alt="">TypeShift</a>
- <nav><a href="#start">Установка</a><a href="https://github.com/sofutoandowettox/TypeShift">GitHub ↗</a></nav>
+ <a class="brand" href="./"><img src="icon.svg" width="32" height="32" alt="">TypeShift</a>
+ <nav><a href="#start">Set up</a><a href="https://github.com/sofutoandowettox/TypeShift">GitHub ↗</a></nav>
 </header>
 <main>
  <section class="hero">
-  <div>
-   <div class="eyebrow"><i></i> Windows x64 · Версия 2.7.0</div>
-   <h1>Пишите, как<br> <em>думаете.</em></h1>
-   <p>TypeShift исправляет раскладку RU ↔ EN прямо во время набора. Даже если вы пропустили букву или нажали клавишу дважды.</p>
-   <a class="download" href="https://github.com/sofutoandowettox/TypeShift/releases/download/v2.7.0/TypeShift-2.7.0-win-x64.zip"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg> Скачать для Windows</a>
-   <small>ZIP · .NET уже внутри · Без регистрации</small>
+  <div class="intro">
+   <h1>Two languages.<br><span>One keyboard.</span></h1>
+   <p>TypeShift fixes Russian and English layout mistakes as you type, even if you miss a letter or hit a key twice.</p>
+   <a class="download" href="https://github.com/sofutoandowettox/TypeShift/releases/download/v2.8.0/TypeShift-2.8.0-win-x64.zip"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg> Download for Windows</a>
+   <small>Portable ZIP · x64 · .NET included</small>
   </div>
   <div class="demo">
-   <div class="top"><b>Демонстрация</b><span>RU ⇄ EN</span></div>
-   <div class="screen" aria-live="polite">
-    <s id="source">ghbdtn</s>
-    <strong id="target">привет</strong>
+   <div class="top">Try an example <span>EN ⇄ RU</span></div>
+   <div class="screen" aria-live="polite" aria-atomic="true">
+    <div><small>Typed</small><s id="source">z gbie</s></div>
+    <div class="fixed"><small>Corrected</small><strong id="target" lang="ru">я пишу</strong>
+    <svg aria-hidden="true" viewBox="0 0 64 64"><path d="M32 0 39 20 57 8 45 26 64 32 45 39 57 57 39 45 32 64 25 45 7 57 19 39 0 32 19 26 7 8 25 20Z"/></svg></div>
    </div>
-   <div class="examples" hidden>
-    <button aria-pressed="true" data-in="ghbdtn" data-out="привет">Раскладка</button>
-    <button aria-pressed="false" data-in="ghbdn" data-out="привет">Пропуск</button>
-    <button aria-pressed="false" data-in="руддщщ" data-out="hello">Повтор</button>
-    <button aria-pressed="false" data-in="как дела&amp;!" data-out="как дела?!">Знаки</button>
+   <div class="examples" hidden role="group" aria-label="Correction examples">
+    <button aria-pressed="true" data-in="z gbie" data-out="я пишу">Phrase</button>
+    <button aria-pressed="false" data-in="ghbdtn" data-out="привет">Layout</button>
+    <button aria-pressed="false" data-in="руддщщ" data-out="hello">Typo</button>
+    <button aria-pressed="false" data-in="как дела&amp;!" data-out="как дела?!">Symbols</button>
    </div>
-   <div class="keys" aria-hidden="true"><span>Q<sub>Й</sub></span><span>W<sub>Ц</sub></span><span>E<sub>У</sub></span><span>R<sub>К</sub></span><span>T<sub>Е</sub></span><span>Y<sub>Н</sub></span></div>
-   <div class="keys" aria-hidden="true"><span>A<sub>Ф</sub></span><span>S<sub>Ы</sub></span><span>D<sub>В</sub></span><span>F<sub>А</sub></span><span class="shift">⇧ Shift</span></div>
   </div>
  </section>
- <section class="features">
-  <article><kbd>Ctrl</kbd> + <kbd>Z</kbd><h2>Право на отмену</h2><p>Сразу отмените неудачную замену в приложении. TypeShift запомнит исключение до выхода.</p></article>
-  <article><kbd>Pause</kbd><h2>Ручная замена</h2><p>Смените раскладку последнего слова. Для выделенного фрагмента нажмите Shift + Pause.</p></article>
-  <article><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Space</kbd><h2>Пауза в один шаг</h2><p>Приостановите исправления или настройте отдельный режим для редактора, браузера и игр.</p></article>
+ <section class="features" aria-label="Shortcuts">
+  <article><kbd>Ctrl</kbd> + <kbd>Z</kbd><h2>Undo a correction</h2><p>Undo immediately in your app. TypeShift remembers the exception until you quit.</p></article>
+  <article><kbd>Pause</kbd><h2>Flip a word</h2><p>Switch the last word to the other layout. Add Shift to convert a selected line.</p></article>
+  <article><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Space</kbd><h2>Pause anytime</h2><p>Toggle corrections for all apps, or set a separate mode for each app in Settings.</p></article>
  </section>
- <section id="start"><div><div class="eyebrow">Быстрый старт</div><h2>Первое слово</h2></div>
+ <section id="start"><h2>Get started</h2>
   <ol>
-   <li>Включите раскладки US и ЙЦУКЕН в Windows. Если запущена Language Fix, закройте её через меню в трее.</li>
-   <li>Распакуйте ZIP и запустите <b>TypeShift.exe</b>. Настройки открываются правой кнопкой по оранжевой стрелке в трее.</li>
-   <li>Откройте Блокнот и наберите <code>ghbdtn</code> в английской раскладке. Получится «привет».</li>
+   <li>Enable the US and Russian (ЙЦУКЕН) keyboard layouts in Windows. Quit any earlier version from the system tray.</li>
+   <li>Extract the ZIP to a folder you want to keep. Open <b>TypeShift.exe</b> and type <code>ghbdtn</code> in Notepad with the US layout. You should see <span lang="ru">привет</span>.</li>
+   <li>Want it to start automatically? Right-click the orange arrow in the system tray and select <b lang="ru">Запускать при входе в Windows</b> (Start at sign-in). Select it again to turn it off.</li>
   </ol>
  </section>
- <details><summary>Как обрабатывается текст?</summary><p>Программа отслеживает события клавиатуры и через Windows UI Automation проверяет фрагмент текста около курсора. Всё обрабатывается на компьютере. Обучение выключено по умолчанию. При включении сохраняются зашифрованные отпечатки отдельных слов и счётчики.</p></details>
- <details><summary>Где исправления могут не сработать?</summary><p>Поле должно предоставлять текст и позицию курсора. Парольные поля пропускаются. Для некоторых IDE по умолчанию выбран ручной режим. При неоднозначном слове программа может дождаться пробела или сохранить исходный вариант.</p></details>
+ <details><summary>Does my text leave my computer?</summary><p>TypeShift runs locally. It monitors keyboard events and uses Windows UI Automation to check text near the cursor. It does not record your typing history. Optional learning stores encrypted word fingerprints and counters. It is off by default.</p></details>
+ <details><summary>Which apps are supported?</summary><p>TypeShift needs access to the focused text field and caret. It skips fields marked as passwords. Some code editors default to manual mode. Short or ambiguous words may need more context. The app interface is in Russian.</p></details>
 </main>
-<footer><b>TypeShift</b><a href="https://github.com/sofutoandowettox/TypeShift/blob/main/GUIDE.md">Руководство ↗</a><a href="https://github.com/sofutoandowettox/TypeShift/issues">Сообщить об ошибке ↗</a></footer>
+<footer><b>TypeShift</b><a href="https://github.com/sofutoandowettox/TypeShift/blob/main/GUIDE.md">Guide (RU) ↗</a><a href="https://github.com/sofutoandowettox/TypeShift/issues">Report an issue ↗</a></footer>
 </body></html>

@@ -150,33 +150,43 @@ sealed class BackgroundFix : IDisposable
             r.MoveEndpointByUnit(start,TextUnit.Character,-(Burst.Limit+48));
             before=r.GetText(192);
         }
-        if(expected is Burst pending)
-        {
-            if(InputGuard.CodeLine(before)) return null;
-            var suffix=pending.Match(before);
-            if(suffix!=null)
-            {
-                var prior=before[..^suffix.Length];
-                if(InputGuard.InsideCode(prior)) return null;
-                if(prior.Length>0 && !char.IsWhiteSpace(prior[^1]))
-                {
-                    int start=prior.LastIndexOfAny([' ', '\n', '\r', '\t'])+1;
-                    if(InputGuard.Token(prior[start..]+suffix)) return null;
-                }
-                context=Hybrid.Context(prior);
-                phrase=Phrase.From(prior);
-                if(suffix.Length>0 && Symbols.IsMark(suffix[0]) && prior.Length>0 && !char.IsWhiteSpace(prior[^1]))
-                {
-                    if(!char.IsLetter(prior[^1])) context=0;
-                    else if(prior[^1]>='Ё') context=Symbols.AttachedToRussian;
-                    else if(context<2) context=0;
-                }
-            }
-            return suffix;
-        }
+        if(expected is Burst pending) return MatchBefore(before,pending,address,out context,out phrase);
         int i=before.Length;
         while(i>0 && !char.IsWhiteSpace(before[i-1])) i--;
         return before[i..];
+    }
+
+    internal static string? MatchBefore(string before,Burst pending,bool address,out int context,out Phrase phrase)
+    {
+        context=0;
+        phrase=default;
+        if(InputGuard.CodeLine(before)) return null;
+        var suffix=pending.Match(before);
+        if(suffix!=null)
+        {
+            var prior=before[..^suffix.Length];
+            int extra=address || suffix.Length==0 ? 0 : LeadingWord.Offset(prior);
+            if(extra>0 && extra+suffix.Length<=Burst.Limit)
+            {
+                suffix=prior[^extra..]+suffix;
+                prior=prior[..^extra];
+            }
+            if(InputGuard.InsideCode(prior)) return null;
+            if(prior.Length>0 && !char.IsWhiteSpace(prior[^1]))
+            {
+                int start=prior.LastIndexOfAny([' ', '\n', '\r', '\t'])+1;
+                if(InputGuard.Token(prior[start..]+suffix)) return null;
+            }
+            context=Hybrid.Context(prior);
+            phrase=Phrase.From(prior);
+            if(suffix.Length>0 && Symbols.IsMark(suffix[0]) && prior.Length>0 && !char.IsWhiteSpace(prior[^1]))
+            {
+                if(!char.IsLetter(prior[^1])) context=0;
+                else if(prior[^1]>='Ё') context=Symbols.AttachedToRussian;
+                else if(context<2) context=0;
+            }
+        }
+        return suffix;
     }
 
     void Check()

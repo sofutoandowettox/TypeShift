@@ -16,7 +16,7 @@ static class Tray
         using var active=System.Drawing.Icon.ExtractAssociatedIcon(Environment.ProcessPath!) ?? (System.Drawing.Icon)System.Drawing.SystemIcons.Application.Clone();
         using var icon=new Forms.NotifyIcon {
             Icon=active,
-            Text="TypeShift 2.7 · RU ⇄ EN", ContextMenuStrip=menu, Visible=true
+            Text="TypeShift 2.8 · RU ⇄ EN", ContextMenuStrip=menu, Visible=true
         };
         Editor? editor=null;
         void Open()
@@ -36,7 +36,7 @@ static class Tray
         {
             Paused=fix.Paused=!fix.Paused;
             pause.Text=fix.Paused?"Возобновить":"Приостановить";
-            icon.Text=fix.Paused?"TypeShift 2.7 · Пауза":"TypeShift 2.7 · RU ⇄ EN";
+            icon.Text=fix.Paused?"TypeShift 2.8 · Пауза":"TypeShift 2.8 · RU ⇄ EN";
             icon.Icon=fix.Paused?System.Drawing.SystemIcons.Warning:active;
         }
         pause.Click+=(_,_)=>Toggle();
@@ -84,6 +84,17 @@ static class Tray
         symbols.Click+=(_,_)=>SaveSymbols();
         shiftFive.Click+=(_,_)=>SaveSymbols();
         menu.Items.Add("Настройки…",null,(_,_)=>new PreferencesWindow(Apply).ShowDialog());
+        var startup=new StartupShortcut(Environment.GetFolderPath(Environment.SpecialFolder.Startup),Environment.ProcessPath!);
+        var launch=new Forms.ToolStripMenuItem("Запускать при входе в Windows");
+        menu.Opening+=(_,_)=>{
+            try { launch.Checked=startup.Enabled; }
+            catch { launch.Checked=false; }
+        };
+        launch.Click+=(_,_)=>{
+            try { startup.Set(!launch.Checked); launch.Checked=startup.Enabled; }
+            catch(Exception ex) { MessageBox.Show("Не удалось изменить автозапуск. "+ex.Message,"TypeShift"); }
+        };
+        menu.Items.Add(launch);
         menu.Items.Add(new Forms.ToolStripSeparator());
         menu.Items.Add(symbols);
         menu.Items.Add(shiftFive);
@@ -91,7 +102,7 @@ static class Tray
         menu.Items.Add("Открыть редактор",null,(_,_)=>Open());
         menu.Items.Add("Выход",null,(_,_)=>app.Shutdown());
         icon.DoubleClick+=(_,_)=>Open();
-        icon.ShowBalloonTip(4000,"TypeShift 2.7",unavailable.Count==0
+        icon.ShowBalloonTip(4000,"TypeShift 2.8",unavailable.Count==0
             ? "Исправление включено. Профили и сочетания клавиш доступны в настройках TypeShift."
             : "Не удалось назначить "+string.Join(", ",unavailable)+". Откройте настройки TypeShift.",
             unavailable.Count==0?Forms.ToolTipIcon.Info:Forms.ToolTipIcon.Warning);

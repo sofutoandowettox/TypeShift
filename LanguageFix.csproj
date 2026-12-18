@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Version>2.7.0</Version>
+    <Version>2.8.0</Version>
     <AssemblyName>TypeShift</AssemblyName>
     <RootNamespace>LanguageFix</RootNamespace>
     <ApplicationIcon>docs/icon.ico</ApplicationIcon>

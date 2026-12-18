@@ -42,17 +42,29 @@ readonly record struct Burst(int Count, ulong Spaces, ulong Marks=0,ConvertedPre
         bool paired=text.IndexOf('`')!=text.LastIndexOf('`');
         var parts=text.Split(' ');
         int language=0;
+        bool sentenceStart=!phrase.MidSentence;
+        int pronoun=-1;
         for(int i=0;i<parts.Length;i++)
         {
             var word=parts[i];
+            if(word.Length==0) continue;
             bool skip=inCode;
             foreach(char c in word) if(c=='`') inCode=!inCode;
             if(skip || inCode && word.StartsWith('`') && (paired || !Layout.Has(Layout.Flip(word))))
             {
                 phrase=default;
+                pronoun=-1;
+                sentenceStart=false;
                 continue;
             }
             var candidate=phrase.Suggest(word,context,i<parts.Length-1,prefix:i==0?prefix:default,allowTypos:allowTypos);
+            if(pronoun>=0 && LeadingWord.ShouldFix(parts[pronoun],word,ref candidate,i<parts.Length-1))
+            {
+                parts[pronoun]=parts[pronoun]=="Z"?"Я":"я";
+                language=1049;
+            }
+            pronoun=sentenceStart && word is ("z" or "Z") ? i : -1;
+            sentenceStart=LeadingWord.Boundary(candidate);
             phrase=phrase.Next(candidate);
             context=Hybrid.Advance(context,candidate);
             if(candidate==word) continue;

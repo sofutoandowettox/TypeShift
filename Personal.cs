@@ -19,7 +19,7 @@ static class Personal
     {
         var next=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach(var word in list.Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries))
-            for(int n=3;n<=Math.Min(32,word.Length);n++) next.Add(word[..n]);
+            for(int n=word is "z" or "Z"?1:3;n<=Math.Min(32,word.Length);n++) next.Add(word[..n]);
         words=list;
         prefixes=next;
     }
@@ -31,7 +31,7 @@ static class Personal
         lock(session)
         {
             if(session.Count==0) return false;
-            for(int n=3;n<=word.Length;n++)
+            for(int n=word is "z" or "Z"?1:3;n<=word.Length;n++)
                 if(session.Contains(string.GetHashCode(word.AsSpan(0,n),StringComparison.OrdinalIgnoreCase))) return true;
         }
         return false;
@@ -47,7 +47,7 @@ static class Personal
         panel.Children.Add(save);
         var input=new TextBox {Text=words,AcceptsReturn=true,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,Padding=new Thickness(8)};
         panel.Children.Add(input);
-        var dialog=new Window {Title="TypeShift 2.7 · Исключения",Width=540,Height=410,FontSize=15,Content=panel,WindowStartupLocation=WindowStartupLocation.CenterScreen};
+        var dialog=new Window {Title="TypeShift 2.8 · Исключения",Width=540,Height=410,FontSize=15,Content=panel,WindowStartupLocation=WindowStartupLocation.CenterScreen};
         save.Click+=(_,_)=>{
             try
             {

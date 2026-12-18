@@ -1,6 +1,6 @@
 // A compact set of collocations for ambiguous key sequences. Only the two
 // adjacent words are kept, and only while evaluating the current text.
-readonly record struct Phrase(string Older,string Last)
+readonly record struct Phrase(string Older,string Last,bool MidSentence=false)
 {
     static readonly Dictionary<string,HashSet<string>> cues=new(StringComparer.OrdinalIgnoreCase);
     static readonly Dictionary<string,List<string>> variants=new();
@@ -42,7 +42,7 @@ readonly record struct Phrase(string Older,string Last)
         Phrase result=default;
         foreach(var w in prior.Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries).TakeLast(2))
             result=result.Next(w);
-        return result;
+        return result with {MidSentence=!LeadingWord.Boundary(prior)};
     }
     internal Phrase Next(string word)
     {

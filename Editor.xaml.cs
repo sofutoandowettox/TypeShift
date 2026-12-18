@@ -24,11 +24,13 @@ public partial class Editor : Window
             return 0;
         }
         if (args.Contains("--probe")) return ProbeWindow.Run();
+        if (args.Contains("--probe-pronoun")) return ProbeWindow.Run(true);
         if (args.Contains("--test"))
         {
             try
             {
                 var app = new Application();
+                StartupShortcut.Test();
                 var window = new Editor { Opacity = 0, ShowActivated = false, ShowInTaskbar = false };
                 window.Show();
                 window.UpdateLayout();
@@ -70,6 +72,13 @@ public partial class Editor : Window
                 if(window.Input.Text!="привет") throw new Exception("live typo "+window.Input.Text);
                 window.Input.Undo();
                 if(window.Input.Text!="привеу") throw new Exception("typo undo");
+                window.Input.Text="Z gbi";
+                window.Input.CaretIndex=5;
+                var endKey=new TextCompositionEventArgs(Keyboard.PrimaryDevice,new TextComposition(InputManager.Current,window.Input,"e")) { RoutedEvent=TextCompositionManager.PreviewTextInputEvent };
+                window.Input.RaiseEvent(endKey);
+                if(window.Input.Text!="Я пишу" || window.Input.CaretIndex!=6) throw new Exception("pronoun live "+window.Input.Text);
+                window.Input.Undo();
+                if(window.Input.Text!="Z gbi") throw new Exception("pronoun undo");
                 foreach(var (input,expected) in new[]{("до ghbdn после","до привет после"),("до руддщщ после","до hello после")})
                 {
                     window.Input.Text=input;
@@ -104,7 +113,9 @@ public partial class Editor : Window
             var next=word+e.Text;
             if(Guarded(start,next)) return;
             var suggestion=SuggestAt(start,next,false);
-
+            int wordStart=start;
+            var wordSuggestion=suggestion;
+            IncludePronoun(ref start,ref word,ref suggestion,next,false);
             if(suggestion==next) return;
             using(Input.DeclareChangeBlock())
             {
@@ -112,9 +123,9 @@ public partial class Editor : Window
                 Input.SelectedText=suggestion;
                 Input.CaretIndex=start+suggestion.Length;
             }
-            Remember(next,false);
-            converted=ConvertedPrefix.Of(suggestion);
-            convertedStart=start;
+            Remember(start==wordStart?next:word[..1],false);
+            converted=ConvertedPrefix.Of(wordSuggestion);
+            convertedStart=wordStart;
             e.Handled=true;
 
             if (IsActive && Opacity>0 && (!Symbols.IsMark(e.Text[0]) || suggestion[..^1]!=word)) Native.Switch(new System.Windows.Interop.WindowInteropHelper(this).Handle,suggestion[0]>='А'?1049:1033);
@@ -160,6 +171,17 @@ public partial class Editor : Window
         return (start, end-start > 48 ? "" : text[start..end]);
     }
 
+    void IncludePronoun(ref int start,ref string source,ref string result,string original,bool complete)
+    {
+        int offset=LeadingWord.Offset(Input.Text.AsSpan(0,start));
+        if(offset==0 || offset+source.Length>Burst.Limit) return;
+        var lead=Input.Text.Substring(start-offset,offset);
+        if(!LeadingWord.ShouldFix(lead[..1],original,ref result,complete)) return;
+        start-=offset;
+        source=lead+source;
+        result=(lead[0]=='Z'?"Я":"я")+lead[1..]+result;
+    }
+
     void Change(bool manual)
     {
         bool selected = Input.SelectionLength > 0;
@@ -167,9 +189,11 @@ public partial class Editor : Window
         var (start, word) = selected ? (Input.SelectionStart, Input.SelectedText) : Previous(manual);
         if(!manual && Guarded(start,word)) return;
         var replacement = manual ? Layout.Flip(word) : SuggestAt(start,word,true);
+        int wordStart=start;
+        if(!manual) IncludePronoun(ref start,ref word,ref replacement,word,true);
         converted=default;
         if (word == replacement) return;
-        if(!selected) Remember(word,manual);
+        if(!selected) Remember(start==wordStart?word:word[..1],manual);
         int caret = Input.CaretIndex;
         using (Input.DeclareChangeBlock())
         {

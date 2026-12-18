@@ -43,6 +43,61 @@ static class BurstTests
         Equal(Burst.Correct("привет я использую операционную систему цшт").Text,"привет я использую операционную систему win");
         Equal(Burst.Correct("привет я использую операционную систему цштвщцы").Text,"привет я использую операционную систему windows");
         Equal(Burst.Correct("nnndows").Text,"nnndows");
+        Equal(Burst.Correct("z gBie").Text,"z gBie");
+        Equal(Burst.Correct("z g bie").Text,"z g bie");
+        Equal(Burst.Correct("z gbiу ").Text,"я пишу ");
+        Equal(Burst.Correct("z [jxe ").Text,"я хочу ");
+        Equal(Burst.Correct("z yt [jxe ").Text,"я не хочу ");
+        Equal(Burst.Correct("z yt").Text,"z yt");
+        Equal(Burst.Correct("z you ").Text,"z you ");
+        Equal(Burst.Correct("Z yt ").Text,"Я не ");
+        Equal(Burst.Correct("z gbie ").Text,"я пишу ");
+        Equal(Burst.Correct("z ghbdtn ").Text,"я привет ");
+        Equal(Burst.Correct("z vjue ").Text,"я могу ");
+        Equal(Burst.Correct("z знаю ").Text,"я знаю ");
+        foreach(var (input,expected) in new[]{
+            ("z gbie ","я пишу "),("Z [jxe ","Я хочу "),("z vjue ","я могу "),
+            ("z yt [jxe ","я не хочу "),("z index ","z index "),("z знаю ","я знаю "),
+            ("z  gbie ","я  пишу "),("z ","z "),("z буду ","я буду ")})
+        {
+            // All ways to divide physical input into one or more bursts.
+            for(int mask=0;mask<1<<(input.Length-1);mask++)
+            {
+                string text="";
+                Burst pending=default;
+                for(int i=0;i<input.Length;i++)
+                {
+                    char c=input[i];
+                    text+=c;
+                    pending=pending.Add(c==' ',Symbols.IsMark(c));
+                    if(i+1<input.Length && (mask&(1<<i))==0) continue;
+                    var source=BackgroundFix.MatchBefore(text,pending,false,out int context,out var phrase);
+                    if(source==null) continue;
+                    var result=Burst.WithContext(source,context,phrase).Text;
+                    if(result==source) continue;
+                    text=text[..^source.Length]+result;
+                    pending=Track(result[(result.LastIndexOf(' ')+1)..]);
+                }
+                Equal(text,expected);
+            }
+        }
+        Equal(BackgroundFix.MatchBefore("z gbie",Track("gbie"),false,out _,out _),"z gbie");
+        Equal(BackgroundFix.MatchBefore("ось z gbie",Track("gbie"),false,out _,out _),"gbie");
+        var savedContext=Preferences.Current;
+        Preferences.Current=savedContext with { Contextual=false };
+        Equal(Burst.Correct("z gbie ").Text,"z пишу ");
+        Preferences.Current=savedContext;
+        Equal(Burst.Correct("Z  gbiу").Text,"Я  пишу");
+        Equal(Burst.Correct("z ").Text,"z ");
+        Equal(Burst.Correct("z index ").Text,"z index ");
+        Equal(Burst.Correct("z = ghbdtn ").Text,"z = ghbdtn ");
+        Equal(Burst.Correct("ось z хочу ").Text,"ось z хочу ");
+        Equal(Burst.Correct("Z хочу ").Text,"Я хочу ");
+        Equal(Burst.Correct("z ось ").Text,"z ось ");
+        Equal(Burst.Correct("hello. z хочу ").Text,"hello. я хочу ");
+        Personal.Set("z");
+        Equal(Burst.Correct("z gbiу ").Text,"z пишу ");
+        Personal.Set("");
         Equal(Burst.Correct("ghbdte ").Text,"привет ");
         Equal(Burst.Correct("Ghbdte?!").Text,"Привет?!");
         Equal(Burst.Correct("ghbdnt ").Text,"привет ");

@@ -12,3 +12,4 @@ sample.log
 *.user
 .env*
 __pycache__/
+.serena/

@@ -1,57 +1,60 @@
 # TypeShift
 
-[![TypeShift для Windows. Автоматическое исправление русской и английской раскладки.](docs/preview.png)](https://sofutoandowettox.github.io/TypeShift/)
+[![TypeShift corrects an initial z and the word that follows it.](docs/preview.png)](https://sofutoandowettox.github.io/TypeShift/)
 
 <p align="center">
-  <a href="https://github.com/sofutoandowettox/TypeShift/releases/download/v2.7.0/TypeShift-2.7.0-win-x64.zip"><strong>Скачать для Windows x64</strong></a> ·
-  <a href="https://sofutoandowettox.github.io/TypeShift/">Демонстрация</a> ·
-  <a href="GUIDE.md">Руководство</a> ·
-  <a href="https://github.com/sofutoandowettox/TypeShift/releases/tag/v2.7.0">Релиз 2.7.0</a>
+  <a href="https://github.com/sofutoandowettox/TypeShift/releases/download/v2.8.0/TypeShift-2.8.0-win-x64.zip"><strong>Download for Windows</strong></a> ·
+  <a href="https://sofutoandowettox.github.io/TypeShift/">Interactive examples</a> ·
+  <a href="GUIDE.md">Guide in Russian</a> ·
+  <a href="https://github.com/sofutoandowettox/TypeShift/releases/tag/v2.8.0">Release notes</a>
 </p>
 
-**TypeShift** работает в трее Windows и исправляет раскладку по мере набора. Программа сравнивает варианты RU и EN с помощью словарей, небольшой нейросети и соседних слов. Всё выполняется локально.
+TypeShift runs in the Windows system tray and corrects Russian and English keyboard layout mistakes while you type. It uses local dictionaries, a small neural network and the surrounding words to decide when to switch.
 
-| Набрали | Получили | Что произошло |
+| You type | TypeShift writes | What changed |
 | --- | --- | --- |
-| `ghbdtn` | привет | Переключение с английской раскладки |
-| `руддщ` | hello | Переключение с русской раскладки |
-| `ghbdn` | привет | Восстановлена пропущенная буква |
-| `руддщщ` | hello | Убран повтор |
-| `дай мне here` | дай мне руку | Выбор по контексту |
-| `как дела&!` | как дела?! | Исправление знака вопроса |
+| `z gbie` | я пишу | The next word resolves the initial pronoun |
+| `Z yt [jxe` | Я не хочу | Capitalization is preserved |
+| `ghbdtn` | привет | English to Russian |
+| `руддщ` | hello | Russian to English |
+| `ghbdn` | привет | A missing letter |
+| `руддщщ` | hello | A repeated letter |
+| `как дела&!` | как дела?! | Punctuation |
 
-## Запуск за минуту
+## Get started
 
-1. Установите в Windows стандартные раскладки US и ЙЦУКЕН. Если запущена Language Fix, выберите «Выход» в её меню.
-2. [Скачайте архив](https://github.com/sofutoandowettox/TypeShift/releases/download/v2.7.0/TypeShift-2.7.0-win-x64.zip), распакуйте и откройте **TypeShift.exe**. Среда .NET уже включена. Автозагрузка не добавляется.
-3. Откройте Блокнот и наберите `ghbdtn`. Для проверки опечатки попробуйте `ghbdn` с пробелом.
+1. Enable the US and Russian (ЙЦУКЕН) keyboard layouts in Windows. Quit any running copy from the system tray.
+2. [Download the portable ZIP](https://github.com/sofutoandowettox/TypeShift/releases/download/v2.8.0/TypeShift-2.8.0-win-x64.zip), extract it to a permanent folder and open **TypeShift.exe**. The Windows x64 build includes .NET.
+3. Try typing `ghbdtn` in Notepad with the US layout. Right-click the orange arrow in the tray for settings or double-click to open the editor. The desktop interface is in Russian.
 
-Правый щелчок по оранжевой стрелке в трее открывает меню, двойной — встроенный редактор. При обновлении с Language Fix сохраняются настройки и личный словарь.
+**Start at sign-in** is optional. Select **Запускать при входе в Windows** from the tray menu. This adds a shortcut for the current Windows user. Select it again to remove the shortcut. If you move the executable, turn the option on from its new location.
 
-| Сочетание | Действие |
+## Keyboard shortcuts
+
+| Shortcut | Action |
 | --- | --- |
-| <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Space</kbd> | Приостановить или возобновить работу |
-| <kbd>Pause</kbd> | Сменить раскладку последнего слова |
-| <kbd>Shift</kbd> + <kbd>Pause</kbd> | Сменить раскладку выделенной строки |
-| <kbd>Ctrl</kbd> + <kbd>Z</kbd> | Отменить замену средствами текущего приложения |
+| <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Space</kbd> | Pause or resume automatic correction |
+| <kbd>Pause</kbd> | Switch the layout of the previous word |
+| <kbd>Shift</kbd> + <kbd>Pause</kbd> | Switch a selected line |
+| <kbd>Ctrl</kbd> + <kbd>Z</kbd> | Undo through the active application |
 
-## Что важно знать
+## How it works
 
-- **Ввод.** Уверенные замены начинаются с трёх символов. Для исправления одной опечатки программа ждёт пробела или завершающего знака. Неоднозначные слова могут остаться без изменений.
-- **Приватность.** TypeShift отслеживает события клавиатуры и читает фрагмент текста около курсора через Windows UI Automation. История ввода не записывается. Персональное обучение выключено по умолчанию. [Как хранятся правила](GUIDE.md#контекст-и-обучение).
-- **Совместимость.** Требуется доступ к тексту и позиции курсора. Поля, помеченные как парольные, пропускаются. Для терминалов и редакторов кода предусмотрены отдельные профили. Правила для конкретного приложения можно изменить в настройках.
+Confident corrections can start after three keystrokes. Typo repair waits for a word boundary. At the start of a sentence, a single `z` stays unchanged until TypeShift sees evidence of Russian input. Add `z` to the personal dictionary to keep it literal.
 
-## Сборка и тестирование
+TypeShift monitors keyboard events and uses Windows UI Automation to read a short fragment near the caret. Processing stays on your computer. TypeShift does not save a typing history. Optional learning is off by default and stores encrypted word fingerprints and counters. Settings and the personal dictionary remain in `%LOCALAPPDATA%\LanguageFix` for compatibility.
 
-На Windows с .NET SDK 10 запустите в PowerShell из корня проекта
+The focused field must expose its text and caret. Fields marked as passwords are skipped. Some terminals and code editors default to disabled or manual mode. You can change these profiles in Settings. Ambiguous words and unusual text controls can still cause missed or incorrect replacements.
+
+## Build and test
+
+On Windows with the .NET 10 SDK, open PowerShell in the repository root.
 
 ```powershell
 dotnet publish LanguageFix.csproj -c Release -o out
 .\out\TypeShift.exe
 ```
 
-Команда выше создаёт сборку для установленного .NET Desktop Runtime 10. Для автономной сборки используйте `dotnet publish LanguageFix.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o bin/portable`.
+This build uses the installed .NET Desktop Runtime 10. For a self-contained executable, run `dotnet publish LanguageFix.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o bin/portable`.
 
-Проверка алгоритма — `.\regression.ps1`. Для проверки ввода закройте TypeShift через трей и выполните `.\probe.ps1`. Оставьте тестовое окно активным до завершения. [Методика и отчёты](tests/README.md).
-
-Источники словарей, модель и условия их распространения указаны в [NOTICE.md](NOTICE.md).
+Run `.\regression.ps1` for the algorithm tests. To test Windows input, exit TypeShift from the tray, run `.\probe.ps1` and keep the test window focused. See [test methodology and reports](tests/README.md) and [dictionary and model credits](NOTICE.md).

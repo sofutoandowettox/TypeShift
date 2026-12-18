@@ -5,7 +5,7 @@ using System.IO;
 
 static class ProbeWindow
 {
-    internal static int Run()
+    internal static int Run(bool pronounOnly=false)
     {
         var app=new Application();
         using var fix=new BackgroundFix(true);
@@ -24,6 +24,24 @@ static class ProbeWindow
 
                 box.Focus();
                 await Task.Delay(300);
+                if(pronounOnly)
+                {
+                    foreach(var (input,keys,expected) in new[]{
+                        ("z gbie ","z gbie ","я пишу "),("Z [jxe ","[jxe ","Я хочу "),("z index ","z index ","z index ")})
+                    {
+                        box.Text=input;
+                        box.CaretIndex=input.Length;
+                        if(!box.IsKeyboardFocused || !w.IsActive) throw new Exception("No focus");
+                        fix.Stage="waiting";
+                        fix.Probe(keys);
+                        await Task.Delay(650);
+                        bool ok=box.Text==expected && (expected==input || fix.Stage=="sent");
+                        log.Add((ok?"OK":"FAIL")+" "+input+" "+fix.Stage);
+                    }
+                    File.WriteAllLines("pronoun.log",log);
+                    app.Shutdown(log.Any(s=>s.StartsWith("FAIL"))?1:0);
+                    return;
+                }
                 async Task Test(string input,string expected,bool select=false)
                 {
                     box.Text=input;
@@ -46,6 +64,7 @@ static class ProbeWindow
                 await Test("как дела%","как дела?");
                 await Test("ghbdtn&","привет?");
                 await Test("ghbdn ","привет ");
+                await Test("z gbie ","я пишу ");
                 await Test("руддщщ ","hello ");
                 await Test("ghbd","ghbd",true);
                 fix.TestMode=Mode.Off;
@@ -110,6 +129,11 @@ static class ProbeWindow
                     box.SelectedText=text;
                     box.CaretIndex=box.Text.Length;
                 };
+                box.Text="z gbie";
+                box.CaretIndex=box.Text.Length;
+                fix.Probe("gbie");
+                await Task.Delay(400);
+                log.Add((box.Text=="я пишу"?"OK":"FAIL")+" delayed pronoun");
                 // Only the suffix is new. The rest of the line predates the key burst.
                 foreach(var (prior,typed,result) in new[]{
                     ("git checkout ","ghbdtn","ghbdtn"),
@@ -138,6 +162,9 @@ static class ProbeWindow
                 foreach(var (source,expected) in new[]{
                     ("ghbdtn rfr ltkf ","привет как дела "),
                     ("ghbdte ","привет "),
+                    ("z gbie ","я пишу "),
+                    ("Z [jxe ","Я хочу "),
+                    ("z index ","z index "),
                     ("текст ghbdn ","текст привет "),
                     ("ghbbdtn!","привет!"),
                     ("руддщщ ","hello "),
@@ -179,6 +206,7 @@ static class ProbeWindow
                 log.Add(password.Password=="ghbd"?"OK password":"FAIL password");
             }
             catch(Exception e) { log.Add("FAIL "+e.GetType().Name); }
+            if(pronounOnly) { File.WriteAllLines("pronoun.log",log); app.Shutdown(1); return; }
             File.WriteAllLines("probe.log",log);
             app.Shutdown(log.Any(s=>s.StartsWith("FAIL"))?1:0);
         };
