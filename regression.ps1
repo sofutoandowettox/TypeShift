@@ -58,5 +58,11 @@ try {
         if (!$actual -or $actual.errors -gt $category.errors) {throw "Length regression in $($category.name)"}
     }
     Write-Output "PASS $($lengths.total) length and preservation cases within limits"
+    dotnet run --no-build --project tests/Regression.csproj -c Release -- $Assembly bin/starts.json --starts
+    if ($LASTEXITCODE) {throw 'Sentence benchmark failed'}
+    $starts=Get-Content bin/starts.json -Raw | ConvertFrom-Json
+    $reference=Get-Content tests/reports/starts-2.9.0.json -Raw | ConvertFrom-Json
+    if ($starts.corpus -ne $reference.corpus -or ($starts.stats | Measure-Object errors -Sum).Sum -ne 0) {throw 'Sentence regression'}
+    Write-Output "PASS $($starts.total) sentence cases"
 }
 finally { Pop-Location }

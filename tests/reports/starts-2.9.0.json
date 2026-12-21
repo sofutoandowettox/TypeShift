@@ -1,0 +1,39 @@
+{
+  "version": "2.9.0",
+  "corpus": "A745E18231C948691526C92A6274B75BC74F8256E1D3FFE35B34A874E16E60E7",
+  "total": 111,
+  "stats": [
+    {
+      "name": "both",
+      "total": 32,
+      "errors": 0,
+      "ms": 0.23,
+      "bytes": 61656,
+      "examples": []
+    },
+    {
+      "name": "typed-start",
+      "total": 32,
+      "errors": 0,
+      "ms": 1.19,
+      "bytes": 417160,
+      "examples": []
+    },
+    {
+      "name": "after-switch",
+      "total": 32,
+      "errors": 0,
+      "ms": 0.22,
+      "bytes": 64248,
+      "examples": []
+    },
+    {
+      "name": "preserve",
+      "total": 15,
+      "errors": 0,
+      "ms": 0.11,
+      "bytes": 34800,
+      "examples": []
+    }
+  ]
+}

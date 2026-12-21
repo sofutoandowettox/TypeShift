@@ -60,10 +60,10 @@ readonly record struct Burst(int Count, ulong Spaces, ulong Marks=0,ConvertedPre
             var candidate=phrase.Suggest(word,context,i<parts.Length-1,prefix:i==0?prefix:default,allowTypos:allowTypos);
             if(pronoun>=0 && LeadingWord.ShouldFix(parts[pronoun],word,ref candidate,i<parts.Length-1))
             {
-                parts[pronoun]=parts[pronoun]=="Z"?"Я":"я";
+                parts[pronoun]=Layout.Flip(parts[pronoun]);
                 language=1049;
             }
-            pronoun=sentenceStart && word is ("z" or "Z") ? i : -1;
+            pronoun=sentenceStart && LeadingWord.IsSubject(word) ? i : -1;
             sentenceStart=LeadingWord.Boundary(candidate);
             phrase=phrase.Next(candidate);
             context=Hybrid.Advance(context,candidate);

@@ -27,7 +27,8 @@ static class ProbeWindow
                 if(pronounOnly)
                 {
                     foreach(var (input,keys,expected) in new[]{
-                        ("z gbie ","z gbie ","я пишу "),("Z [jxe ","[jxe ","Я хочу "),("z index ","z index ","z index ")})
+                        ("vs gbitv ","vs gbitv ","мы пишем "),("Ns [jxtim ","[jxtim ","Ты хочешь "),
+                        ("vs code ","vs code ","vs code "),("z gbie ","z gbie ","я пишу "),("Z [jxe ","[jxe ","Я хочу "),("z index ","z index ","z index ")})
                     {
                         box.Text=input;
                         box.CaretIndex=input.Length;

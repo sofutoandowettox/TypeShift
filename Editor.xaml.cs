@@ -30,9 +30,9 @@ public partial class Editor : Window
             try
             {
                 var app = new Application();
-                StartupShortcut.Test();
                 var window = new Editor { Opacity = 0, ShowActivated = false, ShowInTaskbar = false };
                 window.Show();
+                StartupShortcut.Test();
                 window.UpdateLayout();
                 var cases = new Dictionary<string,string> {
                     ["ghbdtn"]="привет", ["Ghbdtn,"]="Привет,", ["руддщ"]="hello",
@@ -123,7 +123,7 @@ public partial class Editor : Window
                 Input.SelectedText=suggestion;
                 Input.CaretIndex=start+suggestion.Length;
             }
-            Remember(start==wordStart?next:word[..1],false);
+            Remember(start==wordStart?next:word[..word.IndexOf(' ')],false);
             converted=ConvertedPrefix.Of(wordSuggestion);
             convertedStart=wordStart;
             e.Handled=true;
@@ -176,10 +176,10 @@ public partial class Editor : Window
         int offset=LeadingWord.Offset(Input.Text.AsSpan(0,start));
         if(offset==0 || offset+source.Length>Burst.Limit) return;
         var lead=Input.Text.Substring(start-offset,offset);
-        if(!LeadingWord.ShouldFix(lead[..1],original,ref result,complete)) return;
+        if(!LeadingWord.ShouldFix(lead.TrimEnd(),original,ref result,complete)) return;
         start-=offset;
         source=lead+source;
-        result=(lead[0]=='Z'?"Я":"я")+lead[1..]+result;
+        result=Layout.Flip(lead)+result;
     }
 
     void Change(bool manual)
@@ -193,7 +193,7 @@ public partial class Editor : Window
         if(!manual) IncludePronoun(ref start,ref word,ref replacement,word,true);
         converted=default;
         if (word == replacement) return;
-        if(!selected) Remember(start==wordStart?word:word[..1],manual);
+        if(!selected) Remember(start==wordStart?word:word[..word.IndexOf(' ')],manual);
         int caret = Input.CaretIndex;
         using (Input.DeclareChangeBlock())
         {

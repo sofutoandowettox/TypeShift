@@ -3,6 +3,7 @@ using System.IO;
 // This shortcut is the source of truth. No registration on normal launches.
 sealed class StartupShortcut(string folder,string executable)
 {
+    internal static StartupShortcut Current=>new(Environment.GetFolderPath(Environment.SpecialFolder.Startup),Environment.ProcessPath!);
     const string Marker="TypeShift • RU / EN";
     readonly string file=Path.Combine(folder,"TypeShift.lnk");
     static dynamic Open(string path)
@@ -39,6 +40,13 @@ sealed class StartupShortcut(string folder,string executable)
         var moved=new StartupShortcut(folder.FullName,Path.Combine(folder.FullName,"TypeShift.exe"));
         try
         {
+            var dialog=new PreferencesWindow(_=>{},first);
+            void Click()=>dialog.LaunchToggle.RaiseEvent(new System.Windows.RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
+            Click();
+            if(!first.Enabled) throw new Exception("startup toggle on");
+            Click();
+            if(first.Enabled) throw new Exception("startup toggle off");
+            dialog.Close();
             first.Set(true);
             if(!first.Enabled || moved.Enabled) throw new Exception("startup target");
             moved.Set(true);

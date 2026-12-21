@@ -151,6 +151,27 @@ if(args.Contains("--lengths"))
         "https://ghbdn.com ","привт ","hello ","привет ","GhBdn ","GHBDN ","ghbdn123 ","ghbdn.txt "})
         Add("guard",s);
 }
+if(args.Contains("--starts"))
+{
+    cases.Clear();
+    foreach(var (subject,verbs) in new[]{
+        ("ты","пишешь хочешь можешь знаешь будешь думаешь видишь любишь"),
+        ("мы","пишем хотим можем знаем будем думаем видим любим"),
+        ("вы","пишете хотите можете знаете будете думаете видите любите"),
+        ("он","пишет хочет может знает будет думает видит любит")})
+    foreach(var verb in verbs.Split())
+    {
+        string Flip(string word)=>new(word.Select(c=>en[ru.IndexOf(c)]).ToArray());
+        var lead=Flip(subject);
+        Add("both",lead+" "+Flip(verb)+" ",subject+" "+verb+" ");
+        Add("typed-start",lead+" "+Flip(verb)+" ",subject+" "+verb+" ");
+        Add("after-switch",char.ToUpperInvariant(lead[0])+lead[1..]+" "+verb+"?",
+            char.ToUpperInvariant(subject[0])+subject[1..]+" "+verb+"?");
+    }
+    foreach(var text in new[]{"vs code ","VS Code ","vs studio ","ns lookup ","ns record ","ds store ",
+        "jy park ","z index ","vs ","ns ","мы пишем ","он знает ","vs 2026 ","ns example.org ","git checkout vs "})
+        Add("preserve",text);
+}
 var stats=new List<object>();
 using var hash=IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
 foreach(var (name,list) in cases)

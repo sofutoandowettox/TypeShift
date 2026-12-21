@@ -9,10 +9,13 @@ public partial class PreferencesWindow : Window
     readonly ComboBox[] keys;
     Dictionary<string,Mode> draft=new();
     sealed record Row(string File,string ModeName,Mode Policy);
-    internal PreferencesWindow(Action<Preferences> apply)
+    readonly StartupShortcut startup;
+    internal PreferencesWindow(Action<Preferences> apply,StartupShortcut? shortcut=null)
     {
         this.apply=apply;
+        startup=shortcut??StartupShortcut.Current;
         InitializeComponent();
+        RefreshLaunch();
         keys=[PauseKey,WordKey,SelectionKey];
         Policy.ItemsSource=Preferences.Names;
         Policy.SelectedIndex=0;
@@ -30,6 +33,17 @@ public partial class PreferencesWindow : Window
         foreach(var box in keys)
             box.ItemsSource=new[]{"","Pause","Shift+Pause","Ctrl+Alt+Space","Ctrl+Alt+W","Ctrl+Alt+S","Ctrl+Shift+F8","Ctrl+Shift+F9","Ctrl+Shift+F10"};
         Populate(Preferences.Current);
+    }
+    void RefreshLaunch()
+    {
+        try { LaunchToggle.Content=startup.Enabled?"✓ Автозапуск включён · Отключить":"Включить автозапуск с Windows"; }
+        catch(Exception ex) { LaunchToggle.Content="Автозапуск недоступен"; LaunchToggle.ToolTip=ex.Message; }
+    }
+    void ToggleLaunch(object sender,RoutedEventArgs e)
+    {
+        try { startup.Set(!startup.Enabled); }
+        catch(Exception ex) { MessageBox.Show(this,ex.Message,"Автозапуск TypeShift"); }
+        RefreshLaunch();
     }
     void Populate(Preferences config)
     {

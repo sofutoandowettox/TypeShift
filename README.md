@@ -3,10 +3,10 @@
 [![TypeShift corrects an initial z and the word that follows it.](docs/preview.png)](https://sofutoandowettox.github.io/TypeShift/)
 
 <p align="center">
-  <a href="https://github.com/sofutoandowettox/TypeShift/releases/download/v2.8.0/TypeShift-2.8.0-win-x64.zip"><strong>Download for Windows</strong></a> ·
+  <a href="https://github.com/sofutoandowettox/TypeShift/releases/download/v2.9.0/TypeShift-2.9.0-win-x64.zip"><strong>Download for Windows</strong></a> ·
   <a href="https://sofutoandowettox.github.io/TypeShift/">Interactive examples</a> ·
   <a href="GUIDE.md">Guide in Russian</a> ·
-  <a href="https://github.com/sofutoandowettox/TypeShift/releases/tag/v2.8.0">Release notes</a>
+  <a href="https://github.com/sofutoandowettox/TypeShift/releases/tag/v2.9.0">Release notes</a>
 </p>
 
 TypeShift runs in the Windows system tray and corrects Russian and English keyboard layout mistakes while you type. It uses local dictionaries, a small neural network and the surrounding words to decide when to switch.
@@ -24,7 +24,7 @@ TypeShift runs in the Windows system tray and corrects Russian and English keybo
 ## Get started
 
 1. Enable the US and Russian (ЙЦУКЕН) keyboard layouts in Windows. Quit any running copy from the system tray.
-2. [Download the portable ZIP](https://github.com/sofutoandowettox/TypeShift/releases/download/v2.8.0/TypeShift-2.8.0-win-x64.zip), extract it to a permanent folder and open **TypeShift.exe**. The Windows x64 build includes .NET.
+2. [Download the portable ZIP](https://github.com/sofutoandowettox/TypeShift/releases/download/v2.9.0/TypeShift-2.9.0-win-x64.zip), extract it to a permanent folder and open **TypeShift.exe**. The Windows x64 build includes .NET.
 3. Try typing `ghbdtn` in Notepad with the US layout. Right-click the orange arrow in the tray for settings or double-click to open the editor. The desktop interface is in Russian.
 
 **Start at sign-in** is optional. Select **Запускать при входе в Windows** from the tray menu. This adds a shortcut for the current Windows user. Select it again to remove the shortcut. If you move the executable, turn the option on from its new location.

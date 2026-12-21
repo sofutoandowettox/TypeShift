@@ -1,0 +1,60 @@
+{
+  "version": "2.8.0",
+  "corpus": "A745E18231C948691526C92A6274B75BC74F8256E1D3FFE35B34A874E16E60E7",
+  "total": 111,
+  "stats": [
+    {
+      "name": "both",
+      "total": 32,
+      "errors": 32,
+      "ms": 0.17,
+      "bytes": 52712,
+      "examples": [
+        "ns gbitim  -> ns пишешь  (expected ты пишешь )",
+        "ns [jxtim  -> ns хочешь  (expected ты хочешь )",
+        "ns vj;tim  -> ns можешь  (expected ты можешь )",
+        "ns pyftim  -> ns знаешь  (expected ты знаешь )",
+        "ns ,eltim  -> ns будешь  (expected ты будешь )",
+        "ns levftim  -> ns думаешь  (expected ты думаешь )"
+      ]
+    },
+    {
+      "name": "typed-start",
+      "total": 32,
+      "errors": 32,
+      "ms": 1.09,
+      "bytes": 394696,
+      "examples": [
+        "ns gbitim  -> ns пишешь  (expected ты пишешь )",
+        "ns [jxtim  -> ns хочешь  (expected ты хочешь )",
+        "ns vj;tim  -> ns можешь  (expected ты можешь )",
+        "ns pyftim  -> ns знаешь  (expected ты знаешь )",
+        "ns ,eltim  -> ns будешь  (expected ты будешь )",
+        "ns levftim  -> ns думаешь  (expected ты думаешь )"
+      ]
+    },
+    {
+      "name": "after-switch",
+      "total": 32,
+      "errors": 32,
+      "ms": 0.21,
+      "bytes": 50040,
+      "examples": [
+        "Ns пишешь? -> Ns пишешь? (expected Ты пишешь?)",
+        "Ns хочешь? -> Ns хочешь? (expected Ты хочешь?)",
+        "Ns можешь? -> Ns можешь? (expected Ты можешь?)",
+        "Ns знаешь? -> Ns знаешь? (expected Ты знаешь?)",
+        "Ns будешь? -> Ns будешь? (expected Ты будешь?)",
+        "Ns думаешь? -> Ns думаешь? (expected Ты думаешь?)"
+      ]
+    },
+    {
+      "name": "preserve",
+      "total": 15,
+      "errors": 0,
+      "ms": 0.13,
+      "bytes": 33432,
+      "examples": []
+    }
+  ]
+}
