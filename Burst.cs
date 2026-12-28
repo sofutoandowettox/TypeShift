@@ -70,7 +70,7 @@ readonly record struct Burst(int Count, ulong Spaces, ulong Marks=0,ConvertedPre
             if(candidate==word) continue;
             parts[i]=candidate;
             if(!Symbols.IsMark(word[^1]) || candidate[..^1]!=word[..^1])
-                language=candidate[0]>='Ё'?1049:1033;
+                language=candidate.TrimStart('"').FirstOrDefault()>='Ё'?1049:1033;
         }
         return (string.Join(' ',parts),language);
     }

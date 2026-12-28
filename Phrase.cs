@@ -54,6 +54,21 @@ readonly record struct Phrase(string Older,string Last,bool MidSentence=false)
 
     internal string Suggest(string token,int context,bool complete,Feedback? memory=null,ConvertedPrefix prefix=default,bool allowTypos=true)
     {
+        if(Symbols.Enabled && token.Length>=4 && token[0]=='Э' && token[^1]=='Э' &&
+            token[1..^1].All(char.IsLower) && Layout.Has(token[1..^1]) && !Personal.Protected(token))
+            return "\""+token[1..^1]+"\"";
+        if(token.Contains('"'))
+        {
+            if(InputGuard.Token(token) || Personal.Protected(token)) return token;
+            int first=token.StartsWith('"')?1:0;
+            int end=token.TrimEnd('!', '?', ',', '.', ';', ':').Length;
+            bool closed=end>first && (token[end-1]=='"' ||
+                Symbols.Enabled && first==1 && end>2 && token[end-1]=='Э' && char.IsLower(token[end-2]));
+            if(closed) end--;
+            if(end<=first || token.AsSpan(first,end-first).Contains('"')) return token;
+            string inner=Suggest(token[first..end],context,complete || closed,memory,prefix,allowTypos);
+            return token[..first]+inner+(closed?"\""+token[(end+1)..]:token[end..]);
+        }
         bool typo=allowTypos && Preferences.Current.Typos && token.Length>=5 &&
             (complete || "!?.,:;&%".Contains(token[^1]));
         if(token.Length<3 || (!typo && !Feedback.Local.Enabled && memory==null && (!Preferences.Current.Contextual || string.IsNullOrEmpty(Last))))

@@ -46,6 +46,7 @@ static class Live
         if (s.Length is < 3 or > 32 || Personal.Protected(s) ||
             s.Skip(1).Any(char.IsUpper) && s.Any(char.IsLower)) return s;
         bool mixed=s.Any(c=>c>='Ё') && s.Any(c=>c<'Ё');
+        if(s.Length==3 && s[^1] is (',' or '.') && s[..2].All(c=>c is >= 'а' and <= 'я' or 'ё') && Layout.Has(s[..2])) return s;
         if(s.Length>=4 && s.All(Layout.IsKey) && s[^1] is ',' or '.' or ';' or ':')
         {
             // A comma can be б and a period can be ю. Prefer the whole

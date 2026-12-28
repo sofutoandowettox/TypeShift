@@ -232,9 +232,11 @@ sealed class BackgroundFix : IDisposable
             if(!manual && profile==Mode.Careful && (pending.Spaces&1)==0) return;
             // Windows 11 Notepad hosts the focused editor on a separate input thread.
             var target=simulated?0:GetFocusHandle(thread);
+            if(testing) Stage="focus";
             uint focusThread=simulated?0:GetWindowThreadProcessId(target,out _);
             if (!simulated && (target==0 || focusThread==0 ||
                 (GetKeyboardLayout(focusThread).ToInt64()&65535) is not (1033 or 1049))) return;
+            if(testing) Stage="field";
             var field=simulated?SampleField:AutomationElement.FocusedElement;
 
             if (field==null || field.Current.ProcessId!=(simulated?Environment.ProcessId:pid)) return;

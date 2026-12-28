@@ -47,7 +47,7 @@ static class Personal
         panel.Children.Add(save);
         var input=new TextBox {Text=words,AcceptsReturn=true,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,Padding=new Thickness(8)};
         panel.Children.Add(input);
-        var dialog=new Window {Title="TypeShift 2.9 · Исключения",Width=540,Height=410,FontSize=15,Content=panel,WindowStartupLocation=WindowStartupLocation.CenterScreen};
+        var dialog=new Window {Title="TypeShift 2.9.1 · Исключения",Width=540,Height=410,FontSize=15,Content=panel,WindowStartupLocation=WindowStartupLocation.CenterScreen};
         save.Click+=(_,_)=>{
             try
             {

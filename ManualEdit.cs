@@ -49,7 +49,7 @@ static class ManualEdit
             int n=word.TrimEnd('.',',','!', '?',':',';',')','»').Length;
             if(n==0) continue;
             if(Layout.Has(Layout.Flip(word))) n=word.Length;
-            words[i]=Layout.Flip(word[..n])+word[n..];
+            words[i]=string.Join('"',word[..n].Split('"').Select(Layout.Flip))+word[n..];
         }
         return string.Join(' ',words);
     }

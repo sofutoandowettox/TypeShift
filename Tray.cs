@@ -16,7 +16,7 @@ static class Tray
         using var active=System.Drawing.Icon.ExtractAssociatedIcon(Environment.ProcessPath!) ?? (System.Drawing.Icon)System.Drawing.SystemIcons.Application.Clone();
         using var icon=new Forms.NotifyIcon {
             Icon=active,
-            Text="TypeShift 2.9 · RU ⇄ EN", ContextMenuStrip=menu, Visible=true
+            Text="TypeShift 2.9.1 · RU ⇄ EN", ContextMenuStrip=menu, Visible=true
         };
         Editor? editor=null;
         void Open()
@@ -36,7 +36,7 @@ static class Tray
         {
             Paused=fix.Paused=!fix.Paused;
             pause.Text=fix.Paused?"Возобновить":"Приостановить";
-            icon.Text=fix.Paused?"TypeShift 2.9 · Пауза":"TypeShift 2.9 · RU ⇄ EN";
+            icon.Text=fix.Paused?"TypeShift 2.9.1 · Пауза":"TypeShift 2.9.1 · RU ⇄ EN";
             icon.Icon=fix.Paused?System.Drawing.SystemIcons.Warning:active;
         }
         pause.Click+=(_,_)=>Toggle();
@@ -102,7 +102,7 @@ static class Tray
         menu.Items.Add("Открыть редактор",null,(_,_)=>Open());
         menu.Items.Add("Выход",null,(_,_)=>app.Shutdown());
         icon.DoubleClick+=(_,_)=>Open();
-        icon.ShowBalloonTip(4000,"TypeShift 2.9",unavailable.Count==0
+        icon.ShowBalloonTip(4000,"TypeShift 2.9.1",unavailable.Count==0
             ? "Исправление включено. Профили и сочетания клавиш доступны в настройках TypeShift."
             : "Не удалось назначить "+string.Join(", ",unavailable)+". Откройте настройки TypeShift.",
             unavailable.Count==0?Forms.ToolTipIcon.Info:Forms.ToolTipIcon.Warning);

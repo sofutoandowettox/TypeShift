@@ -82,7 +82,8 @@ static class Native
         }
         foreach(char c in text)
         {
-            int code=VkKeyScanExW(c,layout);
+            // These punctuation keys have different meanings in US and ЙЦУКЕН.
+            int code=c is '/' or '"' ? -1 : VkKeyScanExW(c,layout);
             if(code is <0 or >=512) { Key(0,4,c); Key(0,6,c); continue; }
             ushort vk=(ushort)(code&255);
             bool shift=((code&256)!=0) ^ (char.IsLetter(c) && caps);

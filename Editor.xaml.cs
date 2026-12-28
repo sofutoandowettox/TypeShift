@@ -128,7 +128,7 @@ public partial class Editor : Window
             convertedStart=wordStart;
             e.Handled=true;
 
-            if (IsActive && Opacity>0 && (!Symbols.IsMark(e.Text[0]) || suggestion[..^1]!=word)) Native.Switch(new System.Windows.Interop.WindowInteropHelper(this).Handle,suggestion[0]>='А'?1049:1033);
+            if (IsActive && Opacity>0 && (!Symbols.IsMark(e.Text[0]) || suggestion[..^1]!=word)) Native.Switch(new System.Windows.Interop.WindowInteropHelper(this).Handle,suggestion.TrimStart('"').FirstOrDefault()>='А'?1049:1033);
         };
         Input.SelectionChanged += (_,_) => {
             if(Input.SelectionLength!=0 || Input.CaretIndex<convertedStart+converted.Length ||
@@ -188,7 +188,7 @@ public partial class Editor : Window
         if (!manual && (selected || AutoFix.IsChecked != true || Tray.Paused)) return;
         var (start, word) = selected ? (Input.SelectionStart, Input.SelectedText) : Previous(manual);
         if(!manual && Guarded(start,word)) return;
-        var replacement = manual ? Layout.Flip(word) : SuggestAt(start,word,true);
+        var replacement = manual ? ManualEdit.Flip(word) : SuggestAt(start,word,true);
         int wordStart=start;
         if(!manual) IncludePronoun(ref start,ref word,ref replacement,word,true);
         converted=default;

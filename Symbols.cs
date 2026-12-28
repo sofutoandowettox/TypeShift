@@ -44,7 +44,6 @@ static class Symbols
             '%' when ShiftFive && (word.Length>0 || context==AttachedToRussian)=>'?',
             '^' when word.Length>0 || context==AttachedToRussian=>':',
             '$' when word.Length>0 || context==AttachedToRussian=>';',
-            '/' when word.Length>0 || context==AttachedToRussian=>'.',
             '#' when word.Length==0 && context!=AttachedToRussian=>'№',
             '@' when word.Length==0 && context!=AttachedToRussian=>'"',
             _=>mark

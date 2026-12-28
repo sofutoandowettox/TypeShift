@@ -26,7 +26,21 @@ static class ProbeWindow
                 await Task.Delay(300);
                 if(pronounOnly)
                 {
+                    var ownHandle=new System.Windows.Interop.WindowInteropHelper(w).Handle;
+                    if(Native.GetForegroundWindow()!=ownHandle)
+                    {
+                        log.Add("SIMULATED own WPF field");
+                        fix.SampleField=await Task.Run(()=>AutomationElement.FromHandle(ownHandle).FindFirst(TreeScope.Descendants,new PropertyCondition(AutomationElement.ControlTypeProperty,ControlType.Edit)));
+                        if(fix.SampleField==null) throw new Exception("Test field not found");
+                        fix.SampleEdit=(n,text)=>{
+                            box.Select(box.CaretIndex-n,n);
+                            box.SelectedText=text;
+                            box.CaretIndex=box.Text.Length;
+                        };
+                    }
                     foreach(var (input,keys,expected) in new[]{
+                        ("ghbdtn/","ghbdtn/","привет/"),("да / нет","да / нет","да / нет"),
+                        ("\"ghbdtn\"","\"ghbdtn\"","\"привет\""),("\"словоЭ","\"словоЭ","\"слово\""),
                         ("vs gbitv ","vs gbitv ","мы пишем "),("Ns [jxtim ","[jxtim ","Ты хочешь "),
                         ("vs code ","vs code ","vs code "),("z gbie ","z gbie ","я пишу "),("Z [jxe ","[jxe ","Я хочу "),("z index ","z index ","z index ")})
                     {
