@@ -15,7 +15,7 @@ try {
     $issues=foreach ($category in $baseline.stats) {
         $actual=$current.stats | Where-Object name -eq $category.name
         if (!$actual -or $actual.errors -gt $category.errors) {
-            "$($category.name) — errors $($actual.errors), limit $($category.errors)"
+            "$($category.name) - errors $($actual.errors), limit $($category.errors)"
         }
     }
     if ($issues) {throw ($issues -join [Environment]::NewLine)}
@@ -64,5 +64,11 @@ try {
     $reference=Get-Content tests/reports/starts-2.9.0.json -Raw | ConvertFrom-Json
     if ($starts.corpus -ne $reference.corpus -or ($starts.stats | Measure-Object errors -Sum).Sum -ne 0) {throw 'Sentence regression'}
     Write-Output "PASS $($starts.total) sentence cases"
+    dotnet run --no-build --project tests/Regression.csproj -c Release -- $Assembly bin/everyday.json --everyday
+    if ($LASTEXITCODE) {throw 'Everyday benchmark failed'}
+    $everyday=Get-Content bin/everyday.json -Raw | ConvertFrom-Json
+    $reference=Get-Content tests/reports/everyday-2.9.1.json -Raw | ConvertFrom-Json
+    if ($everyday.corpus -ne $reference.corpus -or $everyday.total -ne $reference.total -or ($everyday.stats | Measure-Object errors -Sum).Sum -ne 0) {throw 'Everyday regression'}
+    Write-Output "PASS $($everyday.total) everyday cases"
 }
 finally { Pop-Location }

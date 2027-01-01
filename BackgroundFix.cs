@@ -103,7 +103,7 @@ sealed class BackgroundFix : IDisposable
                     if(recent.Ticket!=null) dispatcher.BeginInvoke(new Action(()=>Feedback.Local.Record(recent.Ticket,false)));
                 }
                 if(vk is not (17 or 162 or 163)) undo=null;
-                bool mark=vk==191 || (Down(16) && vk is 49 or 50 or 51 or 52 or 53 or 54 or 55);
+                bool mark=vk==191 || (Down(16) && vk is 222 or 49 or 50 or 51 or 52 or 53 or 54 or 55);
                 if ((mark || vk is 32 or >=65 and <=90 or 186 or 188 or 190 or 192 or 219 or 221 or 222)
                     && !Modified())
                 {
@@ -269,9 +269,10 @@ sealed class BackgroundFix : IDisposable
                     whole!=sameMode || fingerprint!=again) return;
             if(!Valid()) return;
             var source=word.Split(' ').Zip(replacement.Split(' ')).First(pair=>pair.First!=pair.Second).First;
+            source=Personal.Source(source);
             int hash=StringComparer.OrdinalIgnoreCase.GetHashCode(source);
             var ticket=testing || address || profile!=Mode.Auto || current.ManualAction==ActionKey.Selection
-                ? null : Feedback.Local.Ticket(manual?word:source);
+                ? null : Feedback.Local.Ticket(manual?Personal.Source(word):source);
             dispatcher.BeginInvoke(new Action(()=>{
                 if (!Valid() || (!simulated && target!=GetFocusHandle(thread))) return;
                 var layout=simulated?0:GetKeyboardLayout(focusThread);

@@ -1,0 +1,53 @@
+<Window x:Class="Home" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="TypeShift" Width="422"
+ SizeToContent="Height" WindowStartupLocation="CenterScreen" ResizeMode="CanMinimize"
+ Background="#FFF9F2" Foreground="#28221F" FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="#F2EAE2"/>
+   <Setter Property="Foreground" Value="#30251F"/>
+   <Setter Property="Padding" Value="14,10"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Border Name="Surface" CornerRadius="16" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+       <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Opacity" Value=".82"/></Trigger>
+       <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="Opacity" Value=".65"/></Trigger>
+       <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Surface" Property="Opacity" Value=".55"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+ </Window.Resources>
+ <StackPanel Margin="22,20">
+  <DockPanel Margin="0,0,0,18">
+   <Border Background="#FF592F" CornerRadius="10" Width="34" Height="34">
+    <Path Data="M6,17 L17,6 28,17 H21 V27 H13 V17 Z M13,20 H21 V22 H13 Z" Fill="White"/>
+   </Border>
+   <TextBlock FontSize="22" FontWeight="SemiBold" Margin="10,0">TypeShift</TextBlock>
+   <TextBlock Name="Build" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="#6C5950"/>
+  </DockPanel>
+  <Border Name="Card" Background="#FFDACA" CornerRadius="24" Padding="18">
+   <StackPanel>
+    <TextBlock Text="RU   ⇄   EN" FontWeight="Bold" Foreground="#6E3724"/>
+    <TextBlock Name="Status" FontSize="23" FontWeight="SemiBold" Margin="0,4,0,14"/>
+    <Button Name="PauseButton" Foreground="White" Background="#382720" FontWeight="SemiBold"/>
+   </StackPanel>
+  </Border>
+  <CheckBox Name="Launch" Margin="6,19,0,13" VerticalContentAlignment="Center">Запускать при входе в Windows</CheckBox>
+  <CheckBox Name="Learn" Margin="6,0,0,16" VerticalContentAlignment="Center" ToolTip="Сохранять зашифрованные отпечатки слов после ручных исправлений">Учиться на моих исправлениях</CheckBox>
+  <TextBlock TextWrapping="Wrap" Foreground="#64554D" Margin="6,0,6,16">Ctrl+Z сразу после замены отменяет её в приложении и защищает слово до выхода.</TextBlock>
+  <UniformGrid Columns="2">
+   <Button Name="Edit" Margin="0,0,4,8">Редактор</Button>
+   <Button Name="Dictionary" Margin="4,0,0,8">Исключения</Button>
+   <Button Name="Settings" Margin="0,0,4,0">Настройки</Button>
+   <Button Name="Updates" Margin="4,0,0,0" Click="CheckUpdates">Обновления</Button>
+  </UniformGrid>
+  <TextBlock Text="При закрытии TypeShift остаётся в трее" HorizontalAlignment="Center" FontSize="13" Foreground="#705F55" Margin="0,16,0,0"/>
+ </StackPanel>
+</Window>

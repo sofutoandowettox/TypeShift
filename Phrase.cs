@@ -1,6 +1,6 @@
-// A compact set of collocations for ambiguous key sequences. Only the two
+// A compact set of collocations for ambiguous key sequences. Only the three
 // adjacent words are kept, and only while evaluating the current text.
-readonly record struct Phrase(string Older,string Last,bool MidSentence=false)
+readonly record struct Phrase(string? Older,string? Last,bool MidSentence=false,string? Third=null,bool OpenQuote=false)
 {
     static readonly Dictionary<string,HashSet<string>> cues=new(StringComparer.OrdinalIgnoreCase);
     static readonly Dictionary<string,List<string>> variants=new();
@@ -8,14 +8,14 @@ readonly record struct Phrase(string Older,string Last,bool MidSentence=false)
     {
         void Add(string word,string groups) =>
             cues[word]=new(groups.Split('|'),StringComparer.OrdinalIgnoreCase);
-        Add("руку","дай мне|дай|за|подними|поднял|подняла|протяни|протянул|опусти|правую|левую|держи|пожми|пожал|свою|твою|мою|мне свою");
+        Add("руку","возьми меня за|положи на мою|дай мне|дай|за|подними|поднял|подняла|протяни|протянул|опусти|правую|левую|держи|пожми|пожал|свою|твою|мою|мне свою");
         Add("руки","вымой|помой|мойте|мои|твои|свои|обе|подними|поднял|подняла|опусти|чистые|золотые|дрожат|грязные|протяни");
         Add("рук","для|нет|из|двух|пара|мытья|своих|твоих|моих|сухих|чужих");
         Add("луны","свет|свете|фаза|фазы|поверхность|поверхности|сияние|полной|восход|затмение|до|орбита");
         Add("муки","немного|ложку|стакан|граммов|пшеничной|добавь|килограмм|пачку");
         Add("еще","мне нужно|давай|нужно|будет|есть|я хочу|повтори|хочешь|скажи|можно");
         Add("тут","я уже|мы уже|я|мы|кто|что|останься|стой|буду|он|она");
-        Add("here","come|right|click|am|is|was|be|over|around|from|stay|sit|start|stop|up|down|out|live|work|back|already|get|look|arrived|wait|are");
+        Add("here","please join us|you can park|come|right|click|am|is|was|be|over|around|from|stay|sit|start|stop|up|down|out|live|work|back|already|get|look|arrived|wait|are");
         Add("her","love|saw|met|tell|call|told|give|with|for|ask|know|see|help|find|miss|like|speak to|talk to|visit|from|about|kiss|thank|without");
         Add("keys","my|your|his|her|the|car|house|both|press|arrow|two|these|those|lost|private|public|api|shortcut|keyboard");
         Add("verb","regular|irregular|a|the|modal|auxiliary|transitive|main|english|action");
@@ -40,20 +40,32 @@ readonly record struct Phrase(string Older,string Last,bool MidSentence=false)
     {
         prior=prior[(Math.Max(prior.LastIndexOf('\n'),prior.LastIndexOf('\r'))+1)..];
         Phrase result=default;
-        foreach(var w in prior.Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries).TakeLast(2))
+        foreach(var w in prior.Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries).TakeLast(3))
             result=result.Next(w);
-        return result with {MidSentence=!LeadingWord.Boundary(prior)};
+        return result with {MidSentence=!LeadingWord.Boundary(prior),OpenQuote=prior.Count(c=>c=='"')%2!=0};
     }
     internal Phrase Next(string word)
     {
         if(word.Length==0) return this;
-        return word.All(char.IsLetter) ? new(Last,word) : default;
+        bool quoted=OpenQuote ^ (word.Count(c=>c=='"')%2!=0);
+        return word.All(char.IsLetter) ? new(Last,word,Third:Older,OpenQuote:quoted) : new(null,null,OpenQuote:quoted);
     }
     bool Matches(string word) => !string.IsNullOrEmpty(Last) && cues.TryGetValue(word,out var set) &&
-        (set.Contains(Last) || (!string.IsNullOrEmpty(Older) && set.Contains(Older+" "+Last)));
+        (set.Contains(Last) || (!string.IsNullOrEmpty(Older) && set.Contains(Older+" "+Last)) ||
+        (!string.IsNullOrEmpty(Third) && set.Contains(Third+" "+Older+" "+Last)));
 
     internal string Suggest(string token,int context,bool complete,Feedback? memory=null,ConvertedPrefix prefix=default,bool allowTypos=true)
     {
+        if(Preferences.Current.Contextual && complete && token is ("yt" or ";t" or ",s") &&
+            Last?.ToLowerInvariant() is ("я" or "ты" or "мы" or "вы" or "он" or "она" or "они") &&
+            !Personal.Protected(token)) return Layout.Flip(token);
+        if(Symbols.Enabled && OpenQuote && !token.Contains('"') && token.Contains('Э') &&
+            !InputGuard.Token(token) && !Personal.Protected(token))
+        {
+            var end=token.TrimEnd('!', '?', ',', '.', ';', ':').Length;
+            if(end>2 && token[end-1]=='Э' && char.IsLower(token[end-2]) && Layout.Has(token[..(end-1)]))
+                return token[..(end-1)]+'"'+token[end..];
+        }
         if(Symbols.Enabled && token.Length>=4 && token[0]=='Э' && token[^1]=='Э' &&
             token[1..^1].All(char.IsLower) && Layout.Has(token[1..^1]) && !Personal.Protected(token))
             return "\""+token[1..^1]+"\"";

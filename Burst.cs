@@ -18,7 +18,7 @@ readonly record struct Burst(int Count, ulong Spaces, ulong Marks=0,ConvertedPre
             char c=suffix[Count-1-i];
             if (((Marks>>i)&1)!=0)
             {
-                if(!Symbols.IsMark(c)) return null;
+                if(!Symbols.IsMark(c) && c!='Э') return null;
             }
             else if (((Spaces>>i)&1)!=0 ? c!=' ' : !Layout.IsKey(c)) return null;
         }
@@ -72,6 +72,8 @@ readonly record struct Burst(int Count, ulong Spaces, ulong Marks=0,ConvertedPre
             if(!Symbols.IsMark(word[^1]) || candidate[..^1]!=word[..^1])
                 language=candidate.TrimStart('"').FirstOrDefault()>='Ё'?1049:1033;
         }
+        // Keep the user's layout at a slash boundary (paths and alternatives).
+        if(text.TrimEnd(' ').EndsWith('/')) language=0;
         return (string.Join(' ',parts),language);
     }
 }

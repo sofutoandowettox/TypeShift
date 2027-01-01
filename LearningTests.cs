@@ -52,6 +52,13 @@ static class LearningTests
             reload.Record(ticket,false);
             Require(phrase.Suggest("here",2,true,reload)=="here","veto");
             Require(reload.Decision("hereafter")==-1,"protected prefix");
+            reload.Record(reload.Ticket("hello"),true);
+            Require(reload.Forget("HERE") && !reload.Forget("here"),"forget one");
+            var verify=new Feedback(file);
+            verify.Enable(true);
+            Require(verify.Decision("here")==0 && verify.Decision("hello")==1,"forget persisted");
+            Personal.Reject(StringComparer.OrdinalIgnoreCase.GetHashCode("yt"));
+            Require(Personal.Protected("yt") && Personal.Forget("YT") && !Personal.Protected("yt"),"undo short");
             reload.Enable(false);
             Require(reload.Decision("here")==0 && File.Exists(file),"off");
             Personal.Set("ghbdtn");

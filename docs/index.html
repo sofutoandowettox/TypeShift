@@ -19,7 +19,7 @@
   <div class="intro">
    <h1>Two languages.<br><span>One keyboard.</span></h1>
    <p>TypeShift fixes Russian and English layout mistakes as you type, even if you miss a letter or hit a key twice.</p>
-   <a class="download" href="https://github.com/sofutoandowettox/TypeShift/releases/download/v2.9.1/TypeShift-2.9.1-win-x64.zip"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg> Download for Windows</a>
+   <a class="download" href="https://github.com/sofutoandowettox/TypeShift/releases/download/v3.0.0/TypeShift-3.0.0-win-x64.zip"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg> Download for Windows</a>
    <small>Portable ZIP · x64 · .NET included</small>
   </div>
   <div class="demo">
@@ -31,6 +31,7 @@
    </div>
    <div class="examples" hidden role="group" aria-label="Correction examples">
     <button aria-pressed="true" data-in="z gbie" data-out="я пишу">Phrase</button>
+    <button aria-pressed="false" data-in="я yt знаю" data-out="я не знаю">Context</button>
     <button aria-pressed="false" data-in="ghbdtn" data-out="привет">Layout</button>
     <button aria-pressed="false" data-in="руддщщ" data-out="hello">Typo</button>
     <button aria-pressed="false" data-in="как дела&amp;!" data-out="как дела?!">Symbols</button>
@@ -46,7 +47,7 @@
   <ol>
    <li>Enable the US and Russian (ЙЦУКЕН) keyboard layouts in Windows. Quit any earlier version from the system tray.</li>
    <li>Extract the ZIP to a folder you want to keep. Open <b>TypeShift.exe</b> and type <code>ghbdtn</code> in Notepad with the US layout. You should see <span lang="ru">привет</span>.</li>
-   <li>Want it to start automatically? Right-click the orange arrow in the system tray and select <b lang="ru">Запускать при входе в Windows</b> (Start at sign-in). Select it again to turn it off.</li>
+   <li>Want it to start automatically? In the main window, select <b lang="ru">Запускать при входе в Windows</b> (Start at sign-in). Double-click the tray icon to reopen the panel. Use <b lang="ru">Обновления</b> to check GitHub for updates.</li>
   </ol>
  </section>
  <details><summary>Does my text leave my computer?</summary><p>TypeShift runs locally. It monitors keyboard events and uses Windows UI Automation to check text near the cursor. It does not record your typing history. Optional learning stores encrypted word fingerprints and counters. It is off by default.</p></details>

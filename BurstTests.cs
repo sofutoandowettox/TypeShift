@@ -14,6 +14,17 @@ static class BurstTests
             if(actual!=expected) throw new Exception($"burst: {actual} expected {expected}");
             checks++;
         }
+        Equal(Personal.Source("\"ghbdtn!\""),"ghbdtn");
+        Equal(Burst.Correct("ghbdtn/").Language.ToString(),"0");
+        Equal(Track("\"слово\"").Match("\"словоЭ"),"\"словоЭ");
+        Equal(Personal.Source("ready/"),"ready");
+        Equal(Phrase.From("я ").Suggest("yt",1,false),"yt");
+        Equal(Phrase.From("я ").Suggest("yt",1,true),"не");
+        Personal.Set("yt");
+        Equal(Burst.Correct("я yt знаю").Text,"я yt знаю");
+        Personal.Set("");
+        Equal(Phrase.From("\"первая ").Suggest("частьЭ",1,true),"часть\"");
+        Equal(Phrase.From("первая ").Suggest("частьЭ",1,true),"частьЭ");
         foreach(string target in new[] {"привет","hello","мир","world","дела","как","windows","Windows"})
         {
             string wrong=Layout.Flip(target);

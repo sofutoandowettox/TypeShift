@@ -93,7 +93,7 @@ public partial class Editor : Window
             }
             catch(Exception e) { File.WriteAllText("test.log",e.ToString()); return 1; }
         }
-        return Tray.Run();
+        return Tray.Run(args.Contains("--background"));
     }
 
 
@@ -155,6 +155,7 @@ public partial class Editor : Window
     }
     void Remember(string source,bool manual)
     {
+        source=Personal.Source(source);
         var ticket=Feedback.Local.Ticket(source);
         recentEdit=(StringComparer.OrdinalIgnoreCase.GetHashCode(source),ticket,Environment.TickCount64);
         if(manual && ticket!=null) Feedback.Local.Record(ticket,true);

@@ -19,11 +19,20 @@ static class Personal
     {
         var next=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach(var word in list.Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries))
-            for(int n=LeadingWord.IsSubject(word)?word.Length:3;n<=Math.Min(32,word.Length);n++) next.Add(word[..n]);
+            for(int n=Math.Min(3,word.Length);n<=Math.Min(32,word.Length);n++) next.Add(word[..n]);
         words=list;
         prefixes=next;
     }
+    internal static string Source(string token)
+    {
+        var stem=token.Trim(' ', '"', '!', '?', '.', ',', ':', ';', '/', '&', '%');
+        return stem.Length>=3 && stem.All(char.IsLetter) ? stem : token;
+    }
     internal static void Reject(int hash) { lock(session) session.Add(hash); }
+    internal static bool Forget(string word)
+    {
+        lock(session) return session.Remove(StringComparer.OrdinalIgnoreCase.GetHashCode(word));
+    }
     internal static void ClearSession() { lock(session) session.Clear(); }
     internal static bool Protected(string word)
     {
@@ -31,7 +40,7 @@ static class Personal
         lock(session)
         {
             if(session.Count==0) return false;
-            for(int n=LeadingWord.IsSubject(word)?word.Length:3;n<=word.Length;n++)
+            for(int n=Math.Min(3,word.Length);n<=word.Length;n++)
                 if(session.Contains(string.GetHashCode(word.AsSpan(0,n),StringComparison.OrdinalIgnoreCase))) return true;
         }
         return false;
@@ -47,7 +56,7 @@ static class Personal
         panel.Children.Add(save);
         var input=new TextBox {Text=words,AcceptsReturn=true,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,Padding=new Thickness(8)};
         panel.Children.Add(input);
-        var dialog=new Window {Title="TypeShift 2.9.1 · Исключения",Width=540,Height=410,FontSize=15,Content=panel,WindowStartupLocation=WindowStartupLocation.CenterScreen};
+        var dialog=new Window {Title="TypeShift 3.0.0 · Исключения",Width=540,Height=410,FontSize=15,Content=panel,WindowStartupLocation=WindowStartupLocation.CenterScreen};
         save.Click+=(_,_)=>{
             try
             {

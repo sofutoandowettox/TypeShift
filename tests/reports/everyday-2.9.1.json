@@ -1,0 +1,53 @@
+{
+  "version": "2.9.1",
+  "corpus": "E6A203C7E41ED1DF5022D302A54358E5823429756FE7637D229043DFE70EECFA",
+  "total": 94,
+  "stats": [
+    {
+      "name": "fix",
+      "total": 20,
+      "errors": 12,
+      "ms": 0.3,
+      "bytes": 56832,
+      "examples": [
+        "я yt знаю. -> я yt знаю. (expected я не знаю.)",
+        "мы yt дома. -> мы yt дома. (expected мы не дома.)",
+        "он yt знает. -> он yt знает. (expected он не знает.)",
+        "я yt могу -> я yt могу (expected я не могу)",
+        "ты ;t знаешь -> ты ;t знаешь (expected ты же знаешь)",
+        "мы ;t дома -> мы ;t дома (expected мы же дома)"
+      ]
+    },
+    {
+      "name": "typed-fix",
+      "total": 20,
+      "errors": 12,
+      "ms": 4.14,
+      "bytes": 625240,
+      "examples": [
+        "я yt знаю. -> я yt знаю. (expected я не знаю.)",
+        "мы yt дома. -> мы yt дома. (expected мы не дома.)",
+        "он yt знает. -> он yt знает. (expected он не знает.)",
+        "я yt могу -> я yt могу (expected я не могу)",
+        "ты ;t знаешь -> ты ;t знаешь (expected ты же знаешь)",
+        "мы ;t дома -> мы ;t дома (expected мы же дома)"
+      ]
+    },
+    {
+      "name": "keep",
+      "total": 27,
+      "errors": 0,
+      "ms": 0.17,
+      "bytes": 35488,
+      "examples": []
+    },
+    {
+      "name": "typed-keep",
+      "total": 27,
+      "errors": 0,
+      "ms": 0.98,
+      "bytes": 321768,
+      "examples": []
+    }
+  ]
+}

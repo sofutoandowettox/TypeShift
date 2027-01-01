@@ -71,17 +71,32 @@ sealed class Feedback
             int old=rules.GetValueOrDefault(id);
             if(!rules.ContainsKey(id) && rules.Count>=Capacity) rules.Remove(rules.Keys.First());
             rules[id]=accept ? Math.Clamp(old+1,1,2) : -1;
-            try
-            {
-                Directory.CreateDirectory(Path.GetDirectoryName(file)!);
-                byte[] blob=ProtectedData.Protect(JsonSerializer.SerializeToUtf8Bytes(rules),null,DataProtectionScope.CurrentUser);
-                File.WriteAllBytes(file+".tmp",blob);
-                File.Move(file+".tmp",file,true);
-                Error=null;
-            }
-            catch(Exception e) when(e is IOException or UnauthorizedAccessException or CryptographicException)
-            { Error="Правила действуют в памяти. Записать файл не удалось."; }
+            Save();
         }
+    }
+
+    internal bool Forget(string word)
+    {
+        lock(gate)
+        {
+            if(Ticket(word) is not string id || !rules.Remove(id)) return false;
+            Save();
+            return true;
+        }
+    }
+
+    void Save()
+    {
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(file)!);
+            byte[] blob=ProtectedData.Protect(JsonSerializer.SerializeToUtf8Bytes(rules),null,DataProtectionScope.CurrentUser);
+            File.WriteAllBytes(file+".tmp",blob);
+            File.Move(file+".tmp",file,true);
+            Error=null;
+        }
+        catch(Exception e) when(e is IOException or UnauthorizedAccessException or CryptographicException)
+        { Error="Правила действуют в памяти. Записать файл не удалось."; }
     }
 
     internal int Decision(string word)

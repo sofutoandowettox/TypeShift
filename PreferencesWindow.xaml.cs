@@ -52,14 +52,27 @@ public partial class PreferencesWindow : Window
         Contextual.IsChecked=config.Contextual;
         Typos.IsChecked=config.Typos;
         Forget.IsChecked=false;
-        var (flips,blocked,pending)=Feedback.Local.Counts;
-        LearnedCount.Text=Feedback.Local.Error ?? (Feedback.Local.Enabled
-            ? $"Замен — {flips}    Исключений — {blocked}    Ждут повтора — {pending}"
-            : "Персональное обучение выключено");
+        RefreshLearning();
         Exe.Text="";
         Policy.SelectedIndex=0;
         for(int i=0;i<keys.Length;i++) keys[i].Text=config.Keys[i];
         RefreshList();
+    }
+    void ForgetOne(object sender,RoutedEventArgs e)
+    {
+        string word=Original.Text.Trim();
+        if(word.Length==0) return;
+        bool removed=Feedback.Local.Forget(word) | Personal.Forget(word);
+        ForgetStatus.Text=removed?"Правило снято.":"Активного правила для этого слова нет.";
+        Original.Clear();
+        RefreshLearning();
+    }
+    void RefreshLearning()
+    {
+        var (flips,blocked,pending)=Feedback.Local.Counts;
+        LearnedCount.Text=Feedback.Local.Error ?? (Feedback.Local.Enabled
+            ? $"Замен — {flips}    Исключений — {blocked}    Ждут повтора — {pending}"
+            : "Персональное обучение выключено");
     }
     void RefreshList() => Rules.ItemsSource=draft.OrderBy(p=>p.Key).Select(p=>new Row(p.Key+".exe",Preferences.Names[(int)p.Value],p.Value)).ToArray();
     void Choose(object sender,SelectionChangedEventArgs e)

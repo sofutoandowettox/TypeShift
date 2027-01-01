@@ -28,7 +28,7 @@ sealed class StartupShortcut(string folder,string executable)
         link.TargetPath=executable;
         link.WorkingDirectory=Path.GetDirectoryName(executable);
         link.Description=Marker;
-        link.Arguments="";
+        link.Arguments="--background";
         link.Save();
         if(!Enabled) throw new IOException("Не удалось проверить ярлык автозапуска.");
     }
@@ -44,6 +44,17 @@ sealed class StartupShortcut(string folder,string executable)
             void Click()=>dialog.LaunchToggle.RaiseEvent(new System.Windows.RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
             Click();
             if(!first.Enabled) throw new Exception("startup toggle on");
+            if((string)Open(Path.Combine(folder.FullName,"TypeShift.lnk")).Arguments!="--background")
+                throw new Exception("startup argument");
+            var home=new Home {Opacity=0,ShowActivated=false,ShowInTaskbar=false};
+            home.Show();
+            home.UpdateLayout();
+            home.Refresh(false,first);
+            if(home.Launch.IsChecked!=true || home.PauseButton.Content.ToString()!="Приостановить" ||
+                Home.Latest("{\"tag_name\":\"v3.0.1\"}")!=new Version(3,0,1)) throw new Exception("home status");
+            home.Refresh(true,first);
+            if(home.PauseButton.Content.ToString()!="Возобновить") throw new Exception("home pause");
+            home.Close();
             Click();
             if(first.Enabled) throw new Exception("startup toggle off");
             dialog.Close();

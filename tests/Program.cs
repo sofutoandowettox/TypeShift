@@ -172,6 +172,17 @@ if(args.Contains("--starts"))
         "jy park ","z index ","vs ","ns ","мы пишем ","он знает ","vs 2026 ","ns example.org ","git checkout vs "})
         Add("preserve",text);
 }
+if(args.Contains("--everyday"))
+{
+    cases.Clear();
+    foreach(var line in File.ReadLines("tests/everyday.tsv"))
+    {
+        var t=line.Split('\t');
+        string category=t.Length==1?"keep":"fix";
+        Add(category,t[0],t[^1]);
+        Add("typed-"+category,t[0],t[^1]);
+    }
+}
 var stats=new List<object>();
 using var hash=IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
 foreach(var (name,list) in cases)
